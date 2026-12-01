@@ -1,0 +1,17 @@
+{
+  "name": "Diário de Sintomas · Dra. Patrícia Miranda",
+  "short_name": "Meu Diário",
+  "description": "Diário de sintomas da menopausa, com histórico, gráficos e relatório para levar à consulta. Bônus do ebook Menopausa: o que ninguém te contou.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1424",
+  "theme_color": "#0c1424",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
