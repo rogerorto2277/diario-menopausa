@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit Boa Noite · Dra. Patrícia Miranda</title>
+<meta name="description" content="Diário do sono, rotina da noite, respiração 4-6 e resumo para a consulta. Por Dra. Patrícia Miranda.">
+<meta name="theme-color" content="#0F2E35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Boa Noite">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("fonts/inter-600.woff2") format("woff2");}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("fonts/inter-700.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:600;font-display:swap;src:url("fonts/playfair-600.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url("fonts/playfair-700.woff2") format("woff2");}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url("fonts/playfair-600-italic.woff2") format("woff2");}
+
+:root{
+  --pet:#0F2E35; --pet2:#17444E; --pet3:#091E23;
+  --esm:#1F7A5E; --esm-c:#E1F0EA;
+  --ouro:#C8A253; --ouro2:#9F7D32; --ouro-s:#FDF7EA; --ouro-c:#EBD595;
+  --al-f:#FFF3EB; --al-t:#A84218; --al-b:#E99B77;
+  --tinta:#1E272C; --suave:#53636B; --borda:rgba(15,46,53,.12);
+  --pag:#FDFBF7; --base:#F4EFE6;
+  --serif:"Playfair Display",Georgia,serif; --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --grad:linear-gradient(135deg,#EBD595,#C8A253 50%,#9F7D32);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--base);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.55;
+  padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--esm)}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:linear-gradient(160deg,var(--pet3),var(--pet));color:#fff;
+  padding:calc(12px + env(safe-area-inset-top)) 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(200,162,83,.4)}
+.topo img{width:40px;height:40px;border-radius:10px;border:1px solid rgba(200,162,83,.6)}
+.topo b{display:block;font-family:var(--serif);font-size:1.05rem;line-height:1.15}
+.topo span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-c)}
+main{max-width:620px;margin:0 auto;padding:18px 16px 8px}
+h1,h2,h3{font-family:var(--serif);color:var(--pet);margin:0}
+h2{font-size:1.55rem;line-height:1.2;margin-bottom:.3rem}
+h2+.sub{margin:0 0 1rem;color:var(--suave);font-size:.92rem}
+h3{font-size:1.1rem;margin:1.3rem 0 .5rem}
+.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--esm);font-weight:700;margin:0 0 .3rem}
+
+/* cartões */
+.card{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 4px 14px rgba(15,46,53,.05)}
+.card.dark{background:linear-gradient(150deg,var(--pet3),var(--pet2));color:#fff;border-color:rgba(200,162,83,.45)}
+.card.dark h3{color:#fff}
+.card.ouro{background:linear-gradient(135deg,#FFFCF4,var(--ouro-s));border-color:rgba(200,162,83,.45)}
+.card.alerta{background:var(--al-f);border-color:var(--al-b);border-left:5px solid var(--al-t);color:var(--al-t);font-size:.9rem}
+.card.alerta strong{color:var(--al-t)}
+.card h3:first-child{margin-top:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.92rem;cursor:pointer;
+  background:linear-gradient(180deg,#E9D08F,#C8A253);color:var(--pet);box-shadow:0 6px 16px rgba(159,125,50,.28);min-height:46px}
+.btn.sec{background:#fff;border:1px solid var(--borda);color:var(--pet);box-shadow:none}
+.btn.pet{background:linear-gradient(135deg,var(--pet),var(--pet2));color:var(--ouro-c);border:1px solid rgba(200,162,83,.6)}
+.btn.sm{padding:8px 14px;min-height:38px;font-size:.82rem}
+.btn.full{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 auto}
+
+/* aba inferior */
+.abas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(9,30,35,.96);backdrop-filter:blur(8px);
+  border-top:1px solid rgba(200,162,83,.45);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.abas button{flex:1;background:none;border:0;color:rgba(255,255,255,.6);padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:.58rem;font-weight:600;letter-spacing:.01em;cursor:pointer;border-radius:12px;min-width:0}
+.abas button svg{width:22px;height:22px}
+.abas button.on{color:var(--ouro-c)}
+.abas button.on svg{filter:drop-shadow(0 0 6px rgba(235,213,149,.6))}
+
+/* início */
+.boas{display:flex;gap:14px;align-items:center}
+.boas img{width:74px;height:74px;border-radius:50%;object-fit:cover;object-position:50% 16%;border:2px solid var(--ouro)}
+.boas p{margin:0;font-size:.9rem;color:rgba(255,255,255,.78)}
+.boas b{font-family:var(--serif);font-size:1.2rem;color:#fff;display:block;line-height:1.2}
+.passos{margin:0;padding-left:1.1rem;font-size:.9rem;color:var(--suave)}
+.passos li{margin-bottom:.35rem}
+.atalhos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+.atalho{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:14px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(15,46,53,.05)}
+.atalho b{display:block;font-family:var(--serif);color:var(--pet);font-size:1.02rem}
+.atalho span{font-size:.78rem;color:var(--suave)}
+
+/* aplicação */
+.prox{display:flex;align-items:center;gap:14px}
+.prox .n{width:54px;height:54px;border-radius:50%;background:var(--grad);color:var(--pet3);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.5rem;font-weight:700;flex:none}
+.prox small{color:var(--ouro-c);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;font-weight:700}
+.prox b{font-family:var(--serif);font-size:1.2rem;display:block;color:#fff}
+.prox p{margin:0;font-size:.82rem;color:rgba(255,255,255,.75)}
+.rodizio{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.rodizio div{border:1px solid var(--borda);border-radius:12px;padding:10px 4px;text-align:center;font-size:.72rem;background:#fff;color:var(--suave)}
+.rodizio div b{display:block;color:var(--pet);font-size:.78rem}
+.rodizio div.on{background:var(--pet);border-color:var(--ouro);color:var(--ouro-c)}
+.rodizio div.on b{color:#fff}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--borda);cursor:pointer;font-size:.93rem}
+.chk:last-child{border-bottom:0}
+.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--ouro);flex:none;margin-top:1px;background:#fff;display:grid;place-content:center}
+.chk input:checked{background:var(--esm);border-color:var(--esm)}
+.chk input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk input:checked+span{color:var(--suave);text-decoration:line-through;text-decoration-color:rgba(83,99,107,.5)}
+
+/* diário */
+.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.resumo div{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:10px;text-align:center}
+.resumo b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--pet)}
+.resumo span{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.resumo .neg b{color:var(--esm)}
+.grafico{width:100%;height:auto;display:block}
+.sem{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,46,53,.05)}
+.sem-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sem-top b{font-family:var(--serif);font-size:1.15rem;color:var(--pet)}
+.sem-top button{background:none;border:0;color:var(--al-t);font-size:.78rem;font-weight:600;cursor:pointer;padding:6px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.campos label{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro2);font-weight:700}
+.campos .l{grid-column:1/-1}
+.campos input,.campos select,.campos textarea{width:100%;margin-top:3px;padding:10px 12px;border:1px solid var(--borda);border-radius:10px;background:var(--pag);font-size:16px;color:var(--tinta)}
+.campos textarea{min-height:64px;resize:vertical}
+.campos input:focus,.campos select:focus,.campos textarea:focus{outline:2px solid var(--ouro);outline-offset:1px}
+
+/* alimentos / suplementos */
+.lista{margin:0;padding:0;list-style:none}
+.lista li{padding:10px 0;border-bottom:1px solid var(--borda);font-size:.92rem}
+.lista li:last-child{border-bottom:0}
+.lista li b{color:var(--pet)}
+.lista li span{display:block;color:var(--suave);font-size:.84rem}
+.verde{border-top:4px solid var(--esm)} .verde h3{color:var(--esm)}
+.verm{border-top:4px solid var(--al-t)} .verm h3{color:var(--al-t)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--borda);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:.85rem;color:var(--pet);cursor:pointer}
+.chip.on{background:var(--pet);color:var(--ouro-c);border-color:var(--ouro)}
+.bloco-t{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font-family:var(--serif);font-weight:700;color:var(--pet);font-size:1.05rem}
+.bloco-t::after{content:"";flex:1;height:1px;background:rgba(200,162,83,.5)}
+.selo{font-family:var(--sans);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;font-weight:700;white-space:nowrap}
+.selo.rx{background:var(--al-f);color:var(--al-t);border:1px solid var(--al-b)}
+.selo.supl{background:var(--esm-c);color:var(--esm);border:1px solid rgba(31,122,94,.3)}
+.selo.nat{background:var(--ouro-s);color:var(--ouro2);border:1px solid rgba(200,162,83,.45)}
+.item{background:#fff;border:1px solid var(--borda);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.item summary{list-style:none;padding:13px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item summary::-webkit-details-marker{display:none}
+.item summary b{font-family:var(--serif);color:var(--pet);font-size:1.02rem;display:block;line-height:1.2}
+.item summary small{color:var(--suave);font-size:.76rem}
+.item summary::after{content:"+";font-size:1.4rem;color:var(--ouro2);flex:none;line-height:1}
+.item[open] summary::after{content:"–"}
+.item .det{padding:0 14px 14px;font-size:.88rem;border-top:1px dashed var(--borda)}
+.det dl{margin:10px 0 0}
+.det dt{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2);font-weight:700;margin-top:10px}
+.det dd{margin:2px 0 0}
+.det dd.at{color:var(--al-t)}
+.faixa{border-radius:12px;padding:12px 14px;font-size:.84rem;margin:14px 0;background:var(--al-f);border:1px solid var(--al-b);border-left:5px solid var(--al-t);color:var(--al-t)}
+.faixa.ok{background:var(--esm-c);border-color:rgba(31,122,94,.35);border-left-color:var(--esm);color:#14573F}
+.faixa b{color:inherit}
+
+/* meu quadro */
+.meu{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:12px;margin-bottom:10px}
+.meu .campos{grid-template-columns:1fr 1fr}
+.vazio{text-align:center;color:var(--suave);font-size:.88rem;padding:16px 8px}
+
+.rodape{text-align:center;font-size:.72rem;color:var(--suave);padding:18px 10px 10px}
+.rodape a{color:var(--esm);font-weight:600;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--pet);color:#fff;padding:10px 18px;border-radius:999px;font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;border:1px solid var(--ouro)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* próxima dose */
+.dose{border-left:5px solid var(--esm)}
+.dose.hoje{border-left-color:var(--ouro);background:linear-gradient(135deg,#FFFCF4,var(--ouro-s))}
+.dose.atraso{border-left-color:var(--al-t);background:var(--al-f)}
+.dose small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ouro2)}
+.dose b.g{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--pet);line-height:1.2;margin-top:2px}
+.dose p{margin:2px 0 0;font-size:.86rem;color:var(--suave)}
+.faixa-dose{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#FFFCF4,var(--ouro-s));border:1px solid rgba(200,162,83,.55);border-left:5px solid var(--ouro);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:.9rem}
+.faixa-dose.atraso{background:var(--al-f);border-color:var(--al-b);border-left-color:var(--al-t);color:var(--al-t)}
+.faixa-dose b{flex:1;line-height:1.3}
+.faixa-dose button{flex:none}
+
+/* proteína e água */
+.meter{margin:8px 0 12px}
+.meter .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.meter .top b{font-family:var(--serif);font-size:1.7rem;color:var(--pet)}
+.meter .top span{font-size:.82rem;color:var(--suave)}
+.barra{height:12px;border-radius:99px;background:#E7E2D6;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--esm),#35A07F)}
+.barra.agua i{background:linear-gradient(90deg,#2C8FB0,#59B6D3)}
+.rapidos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rapidos button{flex:1 1 60px;border:1px solid var(--borda);background:#fff;border-radius:12px;padding:11px 6px;font-weight:700;font-size:.85rem;color:var(--pet);cursor:pointer;min-height:44px}
+.rapidos button.menos{color:var(--al-t);flex:0 0 auto;padding:11px 14px}
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--borda);background:#fff;font-size:1.3rem;color:var(--pet);cursor:pointer}
+.dnav button:disabled{opacity:.35}
+.dnav div{flex:1;text-align:center}
+.dnav b{font-family:var(--serif);color:var(--pet);font-size:1.1rem;display:block}
+.dnav small{color:var(--suave);font-size:.78rem}
+.sete{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:92px;margin-top:8px}
+.sete > div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.sete .bars{display:flex;flex-direction:row;gap:3px;align-items:flex-end;height:70px}
+.sete .bars i{display:block;width:9px;border-radius:4px 4px 0 0;min-height:2px}
+.sete .bars i.p{background:var(--esm)}
+.sete .bars i.a{background:#59B6D3}
+.sete span{font-size:.62rem;color:var(--suave)}
+.leg{display:flex;gap:14px;font-size:.72rem;color:var(--suave);margin-top:6px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* resumo do mês e marcas do gráfico */
+.mes ul{margin:8px 0 0;padding-left:1.1rem;font-size:.9rem}
+.mes li{margin-bottom:5px}
+.mes .nota{font-size:.78rem;color:var(--suave);margin:10px 0 0}
+.mkl{list-style:none;margin:8px 0 0;padding:0;font-size:.8rem;color:var(--suave)}
+.mkl li{margin-top:4px}
+.mkl b{display:inline-flex;width:18px;height:18px;border-radius:50%;background:var(--pet);color:var(--ouro-c);font-size:.68rem;align-items:center;justify-content:center;margin-right:6px}
+
+/* ativação */
+.gate input{width:100%;margin:4px 0 12px;padding:12px;border:1px solid var(--borda);border-radius:10px;background:var(--pag);font-size:16px}
+.gate label{font-size:.78rem;font-weight:700;color:var(--ouro2)}
+.gate .msg{min-height:20px;color:var(--al-t);font-size:.85rem;margin:0 0 10px}
+
+@media print{
+  .topo,.abas,.btn,.toast,.sem-top button{display:none!important}
+  body{background:#fff;padding:0}
+  .card,.sem,.item{break-inside:avoid;box-shadow:none}
+}
+
+/* respiração */
+.resp-wrap{display:flex;flex-direction:column;align-items:center;padding:18px 0 4px}
+.resp-c{width:210px;height:210px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#2F8A7A,#0F2E35 70%);border:2px solid var(--ouro);box-shadow:0 0 0 10px rgba(200,162,83,.12),0 18px 40px rgba(15,46,53,.35);transform:scale(1)}
+.resp-c b{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1.1}
+.resp-c small{display:block;margin-top:4px;color:var(--ouro-c);font-size:.9rem}
+.chips{justify-content:center}
+pre{margin:0}
+@media print{.atalhos,.resp-wrap{display:none!important}}
+</style>
+</head>
+<body>
+<header class="topo">
+  <img src="img/logo-pm.jpg" alt="Dra. Patrícia Miranda">
+  <div><b>Kit Boa Noite</b><span>Dra. Patrícia Miranda</span></div>
+</header>
+
+<main id="tela"></main>
+
+<nav class="abas" id="abas" aria-label="Seções do app"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================== DADOS ============================== */
+var ROTINA = [
+  {t:'Tarde e início da noite', i:[
+    'Sem café, chá preto, mate ou refrigerante depois do início da tarde',
+    'Jantar 2 a 3 horas antes de deitar',
+    'Sem álcool, ou o mínimo possível',
+    'Movimento no dia (caminhada ou treino), de preferência antes do fim da tarde',
+    'Luz da casa mais baixa e quente'
+  ]},
+  {t:'Na última hora antes de dormir', i:[
+    'Telas desligadas (ou brilho baixo e conteúdo calmo)',
+    'Banho morno',
+    'Lista do dia seguinte escrita no papel',
+    'Quarto escuro, silencioso e fresco',
+    'Pijama leve e roupa de cama em camadas',
+    'Água ao alcance e pano úmido, se tem ondas de calor'
+  ]},
+  {t:'Na cama', i:[
+    'Respiração 4-6 por 5 minutos',
+    'Relaxar mandíbula, ombros e testa',
+    'Sem olhar o relógio nem o celular',
+    'Se não dormir em cerca de 20 minutos: levantar e fazer algo calmo com luz fraca'
+  ]},
+  {t:'Pela manhã', i:[
+    'Acordar sempre no mesmo horário',
+    '10 a 30 minutos de luz natural',
+    'Preencher o diário do sono'
+  ]}
+];
+
+var PLANO = [
+  'Comece o diário do sono e fixe o horário de acordar, o mesmo todos os dias.',
+  'Procure luz natural por 10 a 30 minutos pela manhã.',
+  'Defina o limite da cafeína: nada depois do início da tarde.',
+  'Ajuste o quarto: escuro, silencioso e fresco, com roupa de cama em camadas.',
+  'Desligue as telas 1 hora antes de deitar e escureça a casa.',
+  'Faça a respiração 4-6 por 5 minutos antes de dormir.',
+  'Revise a semana: olhe o diário, veja o que ajudou e o que não.',
+  'Jante 2 a 3 horas antes de deitar e reduza ou corte o álcool à noite.',
+  'Escreva a lista do dia seguinte antes de deitar para "despejar" a mente.',
+  'Coloque movimento no dia: caminhada ou treino, de manhã ou à tarde.',
+  'Teste o relaxamento muscular progressivo ou uma meditação guiada.',
+  'Pratique a regra dos 20 minutos: se não dormir, levante para uma atividade calma.',
+  'Monte seu ritual completo: banho morno, luz baixa, respiração e leitura.',
+  'Avalie: melhorou? Se ainda dorme mal, leve o diário à consulta e revise os sinais de alerta.'
+];
+
+var CONTAR = [
+  'Há quanto tempo o sono está ruim e quantas noites por semana',
+  'Se o problema é dormir, ficar dormindo ou acordar cedo demais',
+  'Ondas de calor e suor à noite, e quantas vezes acordam você',
+  'Ronco, pausas na respiração, acordar sufocada',
+  'Pernas inquietas ou desconforto nas pernas à noite',
+  'Humor, ansiedade, estresse e mudanças recentes na vida',
+  'Cafeína, álcool, cigarro e horário do jantar',
+  'Tudo que toma: remédios, vitaminas, chás e suplementos'
+];
+var PERGUNTAR = [
+  'Meu sono ruim pode estar ligado à menopausa?',
+  'Preciso de algum exame (tireoide, ferritina, outros)?',
+  'Vale investigar apneia do sono?',
+  'Faz sentido tratar as ondas de calor? Com ou sem hormônio?',
+  'Algum remédio que eu uso pode estar atrapalhando?',
+  'Há suplemento que vale a pena (ou que devo evitar)?',
+  'Posso fazer a TCC para insônia? Onde?',
+  'Em quanto tempo devemos reavaliar?'
+];
+var ALERTAS = [
+  'Sonolência forte durante o dia ou quase dormir ao dirigir',
+  'Ronco alto com pausas na respiração ou acordar sufocada',
+  'Insônia 3 ou mais noites por semana, há 3 meses ou mais',
+  'Usar álcool ou remédio por conta própria para dormir',
+  'Tristeza persistente, perda de interesse ou ansiedade intensa',
+  'Dor no peito, falta de ar forte ou pensamentos de se machucar: procure atendimento imediato'
+];
+
+var CALOR_TXT = ['nenhum','leve','acordei com calor','acordei molhada de suor'];
+var SENTIR_TXT = ['','muito cansada','cansada','regular','bem','descansada'];
+var SUBST = ['Nada','Café depois das 14h','Álcool','Café e álcool','Outro estimulante'];
+var DIAS_SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+
+/* ============================== ESTADO ============================== */
+var CHAVE = 'kit-sono-v1';
+var S = {aba:'inicio', diario:[], rotina:{}, plano:{inicio:'', feitos:{}}, consulta:{notas:'', checks:{}},
+         lemb:{hora:'22:30'}, resp:{sessoes:0, ultima:'', dur:5}};
+try { var salvo = JSON.parse(localStorage.getItem(CHAVE) || 'null'); if (salvo) { for (var k in salvo) S[k] = salvo[k]; } } catch (e) {}
+['rotina','plano','consulta','lemb','resp'].forEach(function(k){ if (!S[k] || typeof S[k] !== 'object') S[k] = ({rotina:{},plano:{inicio:'',feitos:{}},consulta:{notas:'',checks:{}},lemb:{hora:'22:30'},resp:{sessoes:0,ultima:'',dur:5}})[k]; });
+if (!Array.isArray(S.diario)) S.diario = [];
+if (!S.plano.feitos) S.plano.feitos = {};
+if (!S.consulta.checks) S.consulta.checks = {};
+
+/* ============================== UTIL ============================== */
+function salvar(){ try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch (e) {} }
+function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function aviso(msg){ var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(aviso.h); aviso.h = setTimeout(function(){ t.classList.remove('on'); }, 2400); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function hojeISO(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function somaDias(iso, n){ var d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+function fmtData(iso){ if (!iso) return ''; var p = iso.split('-'); return p.length === 3 ? p[2] + '/' + p[1] : iso; }
+function diaSemana(iso){ return DIAS_SEM[new Date(iso + 'T12:00:00').getDay()]; }
+function numBR(x, casas){ var p = Number(x).toFixed(casas == null ? 1 : casas).split('.'); return p.join(','); }
+function toMin(hhmm){ if (!hhmm || hhmm.indexOf(':') < 0) return null; var p = hhmm.split(':'); return (+p[0]) * 60 + (+p[1]); }
+function fmtHora(min){ min = ((Math.round(min) % 1440) + 1440) % 1440; return pad2(Math.floor(min / 60)) + ':' + pad2(min % 60); }
+function fmtDur(min){ if (min == null) return ''; var h = Math.floor(min / 60), m = Math.round(min % 60); return h + 'h' + (m ? pad2(m) : ''); }
+function naCama(r){ var a = toMin(r.deitei), b = toMin(r.acordei); if (a == null || b == null) return null; return (b - a + 1440) % 1440; }
+function numOuNull(v){ if (v === '' || v == null) return null; var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+function preenchida(r){ return !!(r.deitei || r.acordei || r.demorei !== '' || r.desp !== '' || r.sentir !== ''); }
+function novaLinha(data){ return {id: Date.now().toString(36) + Math.floor(Math.random() * 999), data: data, deitei:'', acordei:'', demorei:'', desp:'', calor:'', subst:'', sentir:'', obs:''}; }
+function ordenar(){ S.diario.sort(function(a, b){ return a.data < b.data ? -1 : a.data > b.data ? 1 : 0; }); }
+function baixarArquivo(nome, tipo, conteudo){
+  var blob = new Blob([conteudo], {type: tipo + ';charset=utf-8'});
+  try {
+    var f = new File([blob], nome, {type: tipo});
+    if (navigator.canShare && navigator.canShare({files:[f]})) { navigator.share({files:[f], title: nome}).catch(function(){}); return; }
+  } catch (e) {}
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
+}
+
+/* ============================== ESTATÍSTICAS ============================== */
+function recentes(n){ var f = S.diario.filter(preenchida); return f.slice(Math.max(0, f.length - n)); }
+function media(arr){ var v = arr.filter(function(x){ return x != null; }); return v.length ? v.reduce(function(a, b){ return a + b; }, 0) / v.length : null; }
+function stats(n){
+  var r = recentes(n);
+  var deit = r.map(function(x){ var m = toMin(x.deitei); return m == null ? null : (m < 12 * 60 ? m + 1440 : m); });
+  return {
+    n: r.length,
+    deitei: media(deit),
+    cama: media(r.map(naCama)),
+    demorei: media(r.map(function(x){ return numOuNull(x.demorei); })),
+    desp: media(r.map(function(x){ return numOuNull(x.desp); })),
+    sentir: media(r.map(function(x){ return numOuNull(x.sentir); })),
+    calor: r.filter(function(x){ return numOuNull(x.calor) >= 2; }).length,
+    subst: r.filter(function(x){ return x.subst && x.subst !== 'Nada'; }).length
+  };
+}
+
+/* ============================== ABAS ============================== */
+var ABAS = [
+ {id:'inicio', n:'Início', i:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'},
+ {id:'diario', n:'Diário', i:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'},
+ {id:'rotina', n:'Rotina', i:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'},
+ {id:'respirar', n:'Respirar', i:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'},
+ {id:'consulta', n:'Consulta', i:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>'}
+];
+function montarAbas(){
+  document.getElementById('abas').innerHTML = ABAS.map(function(a){
+    return '<button class="' + (S.aba === a.id ? 'on' : '') + '" onclick="ir(\'' + a.id + '\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + a.i + '</svg>' + a.n + '</button>';
+  }).join('');
+}
+function ir(aba){ if (S.aba === 'respirar' && aba !== 'respirar') respParar(true); S.aba = aba; salvar(); montarAbas(); desenhar(); window.scrollTo(0, 0); }
+
+/* ============================== INÍCIO ============================== */
+function cartoesResumo(n){
+  var s = stats(n);
+  if (!s.n) return '<div class="vazio">Ainda sem registros. Toque em <b>Diário</b> e anote a sua primeira noite.</div>';
+  return '<div class="resumo">' +
+    '<div><b>' + (s.cama != null ? fmtDur(s.cama) : '–') + '</b><span>Na cama</span></div>' +
+    '<div><b>' + (s.demorei != null ? Math.round(s.demorei) + ' min' : '–') + '</b><span>P/ dormir</span></div>' +
+    '<div><b>' + (s.desp != null ? numBR(s.desp) : '–') + '</b><span>Despertares</span></div>' +
+    '<div><b>' + (s.sentir != null ? numBR(s.sentir) + '/5' : '–') + '</b><span>Como acordo</span></div>' +
+    '<div><b>' + (s.deitei != null ? fmtHora(s.deitei) : '–') + '</b><span>Deito em média</span></div>' +
+    '<div><b>' + s.calor + '</b><span>Noites com calor</span></div></div>';
+}
+function telaInicio(){
+  var h = hojeISO(), feitos = rotinaFeitos(h), tot = rotinaTotal();
+  var pl = planoDia();
+  var html = '<div class="card dark"><div class="boas"><img src="img/retrato-dra.jpg" alt="Dra. Patrícia Miranda"><div><b>Olá, vamos dormir de novo?</b><p>Seu diário, sua rotina da noite e a respiração para desacelerar, no seu celular.</p></div></div></div>';
+  html += '<div class="atalhos">' +
+    '<button class="atalho" onclick="registrarHoje()"><b>Registrar a noite</b><span>1 minuto, pela manhã</span></button>' +
+    '<button class="atalho" onclick="ir(\'respirar\')"><b>Respirar agora</b><span>Respiração 4-6</span></button>' +
+    '<button class="atalho" onclick="ir(\'rotina\')"><b>Rotina de hoje</b><span>' + feitos + ' de ' + tot + ' feitos</span></button>' +
+    '<button class="atalho" onclick="ir(\'consulta\')"><b>Levar à consulta</b><span>Resumo do diário</span></button></div>';
+  html += '<div class="card"><h3>Seus últimos 7 registros</h3>' + cartoesResumo(7) + '</div>';
+  if (pl.ativo) html += '<div class="card ouro"><p class="eyebrow">Plano de 14 dias</p><h3 style="margin-top:0">Dia ' + pl.dia + ' de 14</h3><p style="margin:.2rem 0 .6rem;font-size:.92rem">' + esc(PLANO[pl.dia - 1]) + '</p><button class="btn sm sec" onclick="ir(\'rotina\')">Ver o plano</button></div>';
+  else html += '<div class="card ouro"><p class="eyebrow">Plano de 14 dias</p><h3 style="margin-top:0">Um hábito por dia</h3><p style="margin:.2rem 0 .6rem;font-size:.92rem">Comece hoje e monte a sua rotina de sono em duas semanas.</p><button class="btn sm" onclick="iniciarPlano()">Começar o plano</button></div>';
+  html += lembreteCard();
+  html += '<div class="card"><h3>Seus dados</h3><p style="font-size:.88rem;color:var(--suave);margin:0 0 .8rem">Tudo o que você anota fica <b>só neste aparelho</b>. Nós não temos acesso. Se trocar de celular ou limpar o navegador, os registros somem: guarde uma cópia.</p>' +
+    '<div class="row"><button class="btn sm sec" onclick="exportarCSV()">Planilha (CSV)</button><button class="btn sm sec" onclick="exportarJSON()">Salvar cópia</button><button class="btn sm sec" onclick="document.getElementById(\'arq\').click()">Restaurar</button></div>' +
+    '<input type="file" id="arq" accept="application/json,.json" style="display:none" onchange="restaurar(this)"></div>';
+  html += '<div class="card alerta"><strong>Aviso:</strong> este app é educativo e não substitui consulta, diagnóstico ou tratamento. Não indica remédios nem doses. Tristeza persistente, pensamentos de se machucar, dor no peito ou falta de ar forte pedem atendimento imediato.</div>';
+  html += '<div class="rodape">Kit Boa Noite · Dra. Patrícia Miranda · CRM-BA 13640<br><a href="https://www.instagram.com/patriciamirandamed/" target="_blank" rel="noopener">@patriciamirandamed</a></div>';
+  return html;
+}
+function registrarHoje(){
+  var h = hojeISO();
+  if (!S.diario.some(function(r){ return r.data === h; })) { S.diario.push(novaLinha(h)); ordenar(); salvar(); }
+  S.aba = 'diario'; S.foco = h; salvar(); montarAbas(); desenhar();
+  setTimeout(function(){ var el = document.getElementById('d-' + h); if (el) el.scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+}
+
+/* ============================== LEMBRETE ============================== */
+function lembreteCard(){
+  return '<div class="card"><h3>Lembrete para desacelerar</h3><p style="font-size:.88rem;color:var(--suave);margin:0 0 .7rem">Escolha a hora em que costuma deitar. O app cria no calendário do celular um aviso 1 hora antes (para começar o ritual) e outro na hora de dormir.</p>' +
+    '<div class="campos"><div class="l"><label>Hora de deitar<input type="time" value="' + esc(S.lemb.hora) + '" onchange="S.lemb.hora=this.value||\'22:30\';salvar()"></label></div></div>' +
+    '<div style="margin-top:10px"><button class="btn full" onclick="gerarICS()">Adicionar ao calendário</button></div></div>';
+}
+function gerarICS(){
+  var m = toMin(S.lemb.hora || '22:30'); if (m == null) m = 22 * 60 + 30;
+  var d = new Date(); var dia = d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  var stamp = dia + 'T' + pad2(d.getHours()) + pad2(d.getMinutes()) + '00';
+  function ev(nome, min, dur, desc){
+    var hh = pad2(Math.floor(((min % 1440) + 1440) % 1440 / 60)) + pad2(((min % 60) + 60) % 60) + '00';
+    return ['BEGIN:VEVENT','UID:kitsono-' + nome.replace(/\W/g, '') + '-' + dia + '@boanoite','DTSTAMP:' + stamp + 'Z','DTSTART:' + dia + 'T' + hh,'DURATION:PT' + dur + 'M','RRULE:FREQ=DAILY',
+      'SUMMARY:' + nome,'DESCRIPTION:' + desc,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:' + nome,'END:VALARM','END:VEVENT'].join('\r\n');
+  }
+  var ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kit Boa Noite//PT','CALSCALE:GREGORIAN',
+    ev('Hora de desacelerar', m - 60, 30, 'Telas desligadas, luz baixa e banho morno. Comece o seu ritual da noite.'),
+    ev('Hora de dormir', m, 15, 'Respiração 4-6 e boa noite.'), 'END:VCALENDAR'].join('\r\n');
+  baixarArquivo('lembretes-boa-noite.ics', 'text/calendar', ics);
+  aviso('Abra o arquivo para adicionar ao calendário');
+}
+
+/* ============================== DIÁRIO ============================== */
+function campoLinha(r, c, rot, tipo, extra){
+  return '<label>' + rot + '<input type="' + tipo + '" value="' + esc(r[c]) + '" ' + (extra || '') + ' onchange="mudar(\'' + r.id + '\',\'' + c + '\',this.value)"></label>';
+}
+function selectLinha(r, c, rot, opcoes, valores){
+  var o = '<option value="">–</option>' + opcoes.map(function(t, i){ var v = valores ? valores[i] : t; return '<option value="' + esc(v) + '"' + (String(r[c]) === String(v) ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('');
+  return '<label>' + rot + '<select onchange="mudar(\'' + r.id + '\',\'' + c + '\',this.value)">' + o + '</select></label>';
+}
+function achar(id){ for (var i = 0; i < S.diario.length; i++) if (S.diario[i].id === id) return S.diario[i]; return null; }
+function mudar(id, c, v){ var r = achar(id); if (!r) return; r[c] = v; if (c === 'data') ordenar(); salvar(); desenhar(true); }
+function obsDigitada(id, v){ var r = achar(id); if (r) { r.obs = v; salvar(); } }
+function removerLinha(id){ if (!confirm('Excluir esta linha do diário?')) return; S.diario = S.diario.filter(function(r){ return r.id !== id; }); salvar(); desenhar(true); }
+function addLinha(){
+  var ult = S.diario.length ? S.diario[S.diario.length - 1].data : '';
+  var h = hojeISO(); var d = ult && ult >= h ? somaDias(ult, 1) : h;
+  S.diario.push(novaLinha(d)); ordenar(); salvar(); desenhar(true); aviso('Linha adicionada');
+}
+function montar14(){
+  var ini = hojeISO(); var existentes = {}; S.diario.forEach(function(r){ existentes[r.data] = 1; });
+  for (var i = 0; i < 14; i++) { var d = somaDias(ini, i); if (!existentes[d]) S.diario.push(novaLinha(d)); }
+  ordenar(); salvar(); desenhar(true); aviso('14 dias montados a partir de hoje');
+}
+function graficoDiario(){
+  var r = recentes(14); if (r.length < 2) return '';
+  var W = 340, H = 150, pad = 26, bw = Math.min(18, (W - 2 * pad) / r.length - 4);
+  var max = 10 * 60, svg = '<svg class="grafico" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Horas na cama e como acordei">';
+  svg += '<line x1="' + pad + '" y1="' + (H - 24) + '" x2="' + (W - 8) + '" y2="' + (H - 24) + '" stroke="rgba(15,46,53,.2)"/>';
+  var y8 = (H - 24) - (8 * 60 / max) * (H - 44);
+  svg += '<line x1="' + pad + '" y1="' + y8 + '" x2="' + (W - 8) + '" y2="' + y8 + '" stroke="#C8A253" stroke-dasharray="3 4"/><text x="2" y="' + (y8 + 3) + '" font-size="9" fill="#9F7D32">8h</text>';
+  r.forEach(function(x, i){
+    var cx = pad + (i + .5) * ((W - pad - 8) / r.length);
+    var cm = naCama(x); var s = numOuNull(x.sentir);
+    if (cm != null) { var bh = Math.min(cm, max) / max * (H - 44); svg += '<rect x="' + (cx - bw / 2) + '" y="' + ((H - 24) - bh) + '" width="' + bw + '" height="' + bh + '" rx="4" fill="#1F7A5E"/>'; }
+    if (s != null) { var py = (H - 24) - (s / 5) * (H - 44); svg += '<circle cx="' + cx + '" cy="' + py + '" r="4.5" fill="#C8A253" stroke="#fff" stroke-width="1.5"/>'; }
+    svg += '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle" font-size="8.5" fill="#53636B">' + fmtData(x.data).slice(0, 5) + '</text>';
+  });
+  svg += '</svg><div class="leg"><span><i style="background:#1F7A5E"></i>Horas na cama</span><span><i style="background:#C8A253;border-radius:50%"></i>Como acordei (1 a 5)</span></div>';
+  return '<div class="card"><h3 style="margin-top:0">Seus últimos registros</h3>' + svg + '</div>';
+}
+function telaDiario(){
+  var html = '<p class="eyebrow">Planilha editável</p><h2>Diário do sono</h2><p class="sub">Preencha de manhã, em 1 minuto. Valores aproximados servem. Você pode adicionar ou excluir linhas.</p>';
+  html += '<div class="card">' + cartoesResumo(14) + '<div class="row"><button class="btn" onclick="addLinha()">+ Registrar noite</button><button class="btn sec" onclick="montar14()">Montar 14 dias</button></div></div>';
+  html += graficoDiario();
+  if (!S.diario.length) html += '<div class="vazio">Nenhuma linha ainda. Toque em <b>Registrar noite</b> ou em <b>Montar 14 dias</b>.</div>';
+  var lista = S.diario.slice().reverse();
+  lista.forEach(function(r){
+    var cm = naCama(r);
+    html += '<div class="sem" id="d-' + esc(r.data) + '"><div class="sem-top"><b>' + fmtData(r.data) + ' <small style="font-family:var(--sans);font-weight:400;color:var(--suave)">' + diaSemana(r.data) + (cm != null ? ' · ' + fmtDur(cm) + ' na cama' : '') + '</small></b><button onclick="removerLinha(\'' + r.id + '\')">Excluir</button></div>' +
+      '<div class="campos">' +
+      campoLinha(r, 'data', 'Data da noite', 'date') +
+      selectLinha(r, 'sentir', 'Como acordei', ['1 · muito cansada','2 · cansada','3 · regular','4 · bem','5 · descansada'], ['1','2','3','4','5']) +
+      campoLinha(r, 'deitei', 'Deitei às', 'time') +
+      campoLinha(r, 'acordei', 'Acordei às', 'time') +
+      campoLinha(r, 'demorei', 'Demorei p/ dormir (min)', 'number', 'inputmode="numeric" min="0"') +
+      campoLinha(r, 'desp', 'Acordei (vezes)', 'number', 'inputmode="numeric" min="0"') +
+      selectLinha(r, 'calor', 'Calor à noite', ['0 · nenhum','1 · leve','2 · acordei com calor','3 · acordei molhada de suor'], ['0','1','2','3']) +
+      selectLinha(r, 'subst', 'Café / álcool', SUBST) +
+      '<div class="l"><label>Observações<textarea oninput="obsDigitada(\'' + r.id + '\',this.value)" placeholder="Sonhos, preocupações, o que ajudou…">' + esc(r.obs) + '</textarea></label></div>' +
+      '</div></div>';
+  });
+  return html;
+}
+
+/* ============================== ROTINA E PLANO ============================== */
+function rotinaTotal(){ return ROTINA.reduce(function(a, g){ return a + g.i.length; }, 0); }
+function rotinaFeitos(d){ var m = S.rotina[d] || {}; var n = 0; for (var k in m) if (m[k]) n++; return n; }
+function marcarRotina(id){ var h = hojeISO(); if (!S.rotina[h]) S.rotina[h] = {}; S.rotina[h][id] = !S.rotina[h][id]; salvar(); desenhar(true); }
+function sequencia(){
+  var n = 0, d = hojeISO(); var lim = Math.ceil(rotinaTotal() * 0.7);
+  if (rotinaFeitos(d) < lim) d = somaDias(d, -1);
+  while (rotinaFeitos(d) >= lim && n < 365) { n++; d = somaDias(d, -1); }
+  return n;
+}
+function planoDia(){
+  if (!S.plano.inicio) return {ativo:false, dia:0};
+  var dif = Math.round((new Date(hojeISO() + 'T12:00:00') - new Date(S.plano.inicio + 'T12:00:00')) / 86400000) + 1;
+  return {ativo:true, dia: Math.max(1, Math.min(14, dif)), passou: dif > 14};
+}
+function iniciarPlano(){ S.plano.inicio = hojeISO(); salvar(); ir('rotina'); aviso('Plano iniciado. Dia 1 é hoje.'); }
+function reiniciarPlano(){ if (!confirm('Reiniciar o plano a partir de hoje? As marcações serão apagadas.')) return; S.plano = {inicio: hojeISO(), feitos:{}}; salvar(); desenhar(true); }
+function marcarPlano(i){ S.plano.feitos[i] = !S.plano.feitos[i]; salvar(); desenhar(true); }
+function telaRotina(){
+  var h = hojeISO(), feitos = rotinaFeitos(h), tot = rotinaTotal(), pct = Math.round(feitos / tot * 100);
+  var html = '<p class="eyebrow">Para a cabeceira</p><h2>Rotina da noite</h2><p class="sub">As marcações valem para hoje e zeram sozinhas amanhã.</p>';
+  html += '<div class="card dark"><div class="meter"><div class="top"><b style="color:#fff">' + feitos + ' de ' + tot + '</b><span style="color:var(--ouro-c)">' + sequencia() + ' dia(s) seguidos</span></div><div class="barra"><i style="width:' + pct + '%"></i></div></div><p style="margin:0;font-size:.82rem;color:rgba(255,255,255,.75)">A sequência conta os dias com pelo menos 70% da rotina feita.</p></div>';
+  var m = S.rotina[h] || {}, n = 0;
+  ROTINA.forEach(function(g){
+    html += '<div class="card"><h3>' + esc(g.t) + '</h3>' + g.i.map(function(t){
+      var id = 'r' + (n++);
+      return '<label class="chk"><input type="checkbox" ' + (m[id] ? 'checked' : '') + ' onchange="marcarRotina(\'' + id + '\')"><span>' + esc(t) + '</span></label>';
+    }).join('') + '</div>';
+  });
+  var pl = planoDia();
+  html += '<h2 style="margin-top:1.4rem">Plano de 14 dias</h2><p class="sub">Um hábito por dia, somando aos anteriores.</p>';
+  if (!pl.ativo) html += '<div class="card ouro"><p style="margin:0 0 .8rem;font-size:.92rem">Comece quando quiser. O dia 1 é o dia em que você tocar no botão.</p><button class="btn full" onclick="iniciarPlano()">Começar o plano hoje</button></div>';
+  else {
+    html += '<div class="card">' + PLANO.map(function(t, i){
+      var hoje = (i + 1 === pl.dia) && !pl.passou;
+      return '<label class="chk" style="' + (hoje ? 'background:var(--ouro-s);border-radius:10px;padding-left:8px;padding-right:8px' : '') + '"><input type="checkbox" ' + (S.plano.feitos[i] ? 'checked' : '') + ' onchange="marcarPlano(' + i + ')"><span><b>Dia ' + (i + 1) + (hoje ? ' · hoje' : '') + '</b><br>' + esc(t) + '</span></label>';
+    }).join('') + '<div style="margin-top:12px"><button class="btn sm sec" onclick="reiniciarPlano()">Reiniciar o plano</button></div></div>';
+  }
+  return html;
+}
+
+/* ============================== RESPIRAÇÃO ============================== */
+var RT = {on:false, h:null, fase:'', t:0, total:0};
+function telaRespirar(){
+  var d = S.resp.dur || 5;
+  var html = '<p class="eyebrow">Para dormir e para os despertares</p><h2>Respiração 4-6</h2><p class="sub">Inspire por 4 segundos e expire por 6. Expirar por mais tempo ajuda o corpo a desacelerar.</p>';
+  html += '<div class="card"><div class="chips" style="margin-bottom:6px;justify-content:center">' + [3, 5, 10].map(function(m){ return '<button class="chip ' + (d === m ? 'on' : '') + '" onclick="respDur(' + m + ')">' + m + ' min</button>'; }).join('') + '</div>' +
+    '<div class="resp-wrap"><div class="resp-c" id="resp-c"><div><b id="resp-f">Pronta?</b><small id="resp-t">toque em Começar</small></div></div>' +
+    '<div class="barra" style="width:80%;margin-top:18px"><i id="resp-b" style="width:0%"></i></div><small id="resp-r" style="color:var(--suave);margin-top:6px">' + d + ' minutos</small></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn" id="resp-btn" onclick="respAlternar()">Começar</button></div>' +
+    '<label class="chk" style="border:0"><input type="checkbox" ' + (S.resp.vib ? 'checked' : '') + ' onchange="S.resp.vib=this.checked;salvar()"><span>Vibrar suavemente a cada mudança (se o aparelho permitir)</span></label></div>';
+  html += '<div class="card ouro"><h3 style="margin-top:0">Como fazer</h3><ol class="passos"><li>Deite ou sente-se confortável. Solte mandíbula, ombros e testa.</li><li>Inspire pelo nariz, deixando a barriga subir de leve.</li><li>Expire devagar, como quem esfria um chá. Pode soltar um "mmm" suave.</li><li>Se sentir tontura, respire normalmente.</li></ol></div>';
+  html += '<div class="card alerta"><strong>Cuidado:</strong> quem tem problema de coração, desmaios, pressão muito baixa ou doença respiratória deve falar com o médico antes de respirar de forma intensa. Esta respiração é suave.</div>';
+  html += '<div class="rodape">Sessões concluídas: ' + (S.resp.sessoes || 0) + (S.resp.ultima ? ' · última em ' + fmtData(S.resp.ultima) : '') + '</div>';
+  return html;
+}
+function respDur(m){ if (RT.on) return; S.resp.dur = m; salvar(); desenhar(true); }
+function respAlternar(){ if (RT.on) respParar(); else respIniciar(); }
+function respIniciar(){
+  RT.on = true; RT.total = (S.resp.dur || 5) * 60; RT.dec = 0; RT.fase = 'in'; RT.t = 0; RT.fim = false;
+  var btn = document.getElementById('resp-btn'); if (btn) btn.textContent = 'Parar';
+  respFase('in');
+  RT.h = setInterval(respTick, 100);
+}
+function respFase(f){
+  RT.fase = f; RT.t = 0;
+  var c = document.getElementById('resp-c'), t = document.getElementById('resp-f');
+  if (c) { c.style.transition = 'transform ' + (f === 'in' ? 4 : 6) + 's ease-in-out'; c.style.transform = f === 'in' ? 'scale(1.28)' : 'scale(.84)'; }
+  if (t) t.textContent = f === 'in' ? 'Inspire' : 'Expire';
+  if (S.resp.vib && navigator.vibrate) { try { navigator.vibrate(f === 'in' ? 80 : 40); } catch (e) {} }
+}
+function respTick(){
+  RT.t += 0.1; RT.dec += 0.1;
+  var dur = RT.fase === 'in' ? 4 : 6;
+  var st = document.getElementById('resp-t'), b = document.getElementById('resp-b'), r = document.getElementById('resp-r');
+  if (!st) { respParar(true); return; }
+  st.textContent = Math.max(1, Math.ceil(dur - RT.t + 0.001)) + ' s';
+  if (b) b.style.width = Math.min(100, RT.dec / RT.total * 100) + '%';
+  if (r) { var seg = Math.ceil(Math.max(0, RT.total - RT.dec)); r.textContent = 'faltam ' + Math.floor(seg / 60) + ':' + pad2(seg % 60); }
+  if (RT.dec >= RT.total) { RT.fim = true; respParar(); return; }
+  if (RT.t >= dur) respFase(RT.fase === 'in' ? 'ex' : 'in');
+}
+function respParar(silencio){
+  clearInterval(RT.h); var concluiu = RT.fim; var estava = RT.on; RT.on = false; RT.fim = false;
+  if (silencio === true) return;
+  var btn = document.getElementById('resp-btn'); if (btn) btn.textContent = 'Começar';
+  var c = document.getElementById('resp-c'); if (c) { c.style.transition = 'transform 1.2s ease-out'; c.style.transform = 'scale(1)'; }
+  var f = document.getElementById('resp-f'); if (f) f.textContent = concluiu ? 'Muito bem' : 'Pausa';
+  var st = document.getElementById('resp-t'); if (st) st.textContent = concluiu ? 'sessão concluída' : 'toque para recomeçar';
+  if (concluiu && estava) { S.resp.sessoes = (S.resp.sessoes || 0) + 1; S.resp.ultima = hojeISO(); salvar(); aviso('Sessão concluída. Boa noite!'); }
+}
+
+/* ============================== CONSULTA ============================== */
+function marcarConsulta(id){ S.consulta.checks[id] = !S.consulta.checks[id]; salvar(); desenhar(true); }
+function resumoTexto(){
+  var s = stats(14), r = recentes(14);
+  if (!s.n) return 'Ainda não há registros no diário do sono.';
+  var linhas = ['Resumo do meu diário do sono (' + s.n + ' noite' + (s.n > 1 ? 's' : '') + ', de ' + fmtData(r[0].data) + ' a ' + fmtData(r[r.length - 1].data) + ')'];
+  if (s.deitei != null) linhas.push('• Horário médio de deitar: ' + fmtHora(s.deitei));
+  if (s.cama != null) linhas.push('• Tempo médio na cama: ' + fmtDur(s.cama));
+  if (s.demorei != null) linhas.push('• Demoro em média ' + Math.round(s.demorei) + ' min para dormir');
+  if (s.desp != null) linhas.push('• Acordo em média ' + numBR(s.desp) + ' vez(es) por noite');
+  linhas.push('• Noites em que o calor me acordou (nível 2 ou 3): ' + s.calor);
+  linhas.push('• Noites com café depois das 14h ou álcool: ' + s.subst);
+  if (s.sentir != null) linhas.push('• Como acordo (1 a 5): média ' + numBR(s.sentir));
+  return linhas.join('\n');
+}
+function copiarResumo(){
+  var t = resumoTexto() + (S.consulta.notas ? '\n\nAnotações:\n' + S.consulta.notas : '');
+  if (navigator.share) { navigator.share({title: 'Resumo do sono', text: t}).catch(function(){}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ aviso('Resumo copiado'); }, function(){ aviso('Não foi possível copiar'); });
+}
+function telaConsulta(){
+  var html = '<p class="eyebrow">Para levar à consulta</p><h2>Consulta</h2><p class="sub">Chegar com o sono descrito e as dúvidas escritas aproveita melhor o tempo.</p>';
+  html += '<div class="card ouro"><h3 style="margin-top:0">Resumo do diário (últimos 14 registros)</h3><pre style="white-space:pre-wrap;font-family:var(--sans);font-size:.88rem;margin:0 0 .8rem">' + esc(resumoTexto()) + '</pre><div class="row"><button class="btn sm" onclick="copiarResumo()">Compartilhar resumo</button><button class="btn sm sec" onclick="window.print()">Imprimir / PDF</button></div></div>';
+  var n = 0;
+  html += '<div class="card"><h3>O que contar</h3>' + CONTAR.map(function(t){ var id = 'c' + (n++); return '<label class="chk"><input type="checkbox" ' + (S.consulta.checks[id] ? 'checked' : '') + ' onchange="marcarConsulta(\'' + id + '\')"><span>' + esc(t) + '</span></label>'; }).join('') + '</div>';
+  html += '<div class="card"><h3>O que perguntar</h3>' + PERGUNTAR.map(function(t){ var id = 'p' + (n++); return '<label class="chk"><input type="checkbox" ' + (S.consulta.checks[id] ? 'checked' : '') + ' onchange="marcarConsulta(\'' + id + '\')"><span>' + esc(t) + '</span></label>'; }).join('') + '</div>';
+  html += '<div class="card"><h3>Minhas anotações</h3><div class="campos"><div class="l"><textarea style="min-height:120px" oninput="S.consulta.notas=this.value;salvar()" placeholder="Escreva aqui o que quer lembrar na consulta…">' + esc(S.consulta.notas) + '</textarea></div></div></div>';
+  html += '<div class="card alerta"><strong>Procure avaliação se:</strong><ul style="margin:.4rem 0 0;padding-left:1.1rem">' + ALERTAS.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+  return html;
+}
+
+/* ============================== EXPORTAR / RESTAURAR ============================== */
+function exportarCSV(){
+  if (!S.diario.length) { aviso('O diário está vazio'); return; }
+  var cab = ['Data','Deitei às','Acordei às','Tempo na cama','Demorei p/ dormir (min)','Acordei (vezes)','Calor à noite (0-3)','Café / álcool','Como acordei (1-5)','Observações'];
+  function c(x){ x = String(x == null ? '' : x).replace(/"/g, '""'); return '"' + x + '"'; }
+  var linhas = [cab.map(c).join(';')];
+  S.diario.forEach(function(r){ var cm = naCama(r); linhas.push([r.data, r.deitei, r.acordei, cm != null ? fmtDur(cm) : '', r.demorei, r.desp, r.calor, r.subst, r.sentir, r.obs].map(c).join(';')); });
+  baixarArquivo('diario-do-sono.csv', 'text/csv', '﻿' + linhas.join('\r\n'));
+}
+function exportarJSON(){ baixarArquivo('kit-boa-noite-copia-' + hojeISO() + '.json', 'application/json', JSON.stringify(S)); }
+function restaurar(inp){
+  var f = inp.files && inp.files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function(){
+    try {
+      var d = JSON.parse(rd.result);
+      if (!d || !Array.isArray(d.diario)) throw 0;
+      if (!confirm('Restaurar esta cópia? Os dados atuais deste aparelho serão substituídos.')) return;
+      S = d; if (!S.aba) S.aba = 'inicio'; salvar(); location.reload();
+    } catch (e) { aviso('Arquivo de cópia inválido'); }
+  };
+  rd.readAsText(f);
+}
+
+/* ============================== DESENHO ============================== */
+function desenhar(manterRolagem){
+  var y = window.scrollY;
+  var el = document.getElementById('tela'); var a = S.aba;
+  el.innerHTML = a === 'inicio' ? telaInicio() : a === 'diario' ? telaDiario() : a === 'rotina' ? telaRotina() : a === 'respirar' ? telaRespirar() : telaConsulta();
+  if (manterRolagem === true) window.scrollTo(0, y);
+}
+montarAbas(); desenhar();
+if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+﻿{
+  "name": "Kit Boa Noite · Dra. Patrícia Miranda",
+  "short_name": "Boa Noite",
+  "description": "Diário do sono, rotina da noite, respiração 4-6 e resumo para a consulta.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F2E35",
+  "theme_color": "#0F2E35",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
