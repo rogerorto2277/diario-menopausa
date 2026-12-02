@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 07)
+
+- Tela 1: o card da caixinha de perguntas (pronto). Adicione o adesivo “Perguntas” do Instagram embaixo da pergunta.
+- Tela 2: enquete com 2 opções: “Já uso ou usei uma caneta” e “Ainda estou avaliando”.
+- Tela 3 (à noite): a Dra. responde 2 perguntas recebidas em vídeo curto, de 20 a 30 segundos cada.

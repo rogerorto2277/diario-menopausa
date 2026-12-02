@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 27)
+
+- Tela 1: o card de oferta (já pronto).
+- Tela 2: a Dra. fala, em vídeo curto, sobre as contraindicações e por que a avaliação médica é essencial.
+- Tela 3: adesivo de link para o guia, com a chamada: “O Kit Prático vem de bônus: diário de doses, checklists e guia de alimentos.”

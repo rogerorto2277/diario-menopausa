@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 06)
+
+- Tela 1: o card de oferta (já pronto) com a pergunta: “Quer entender tudo antes de começar?”
+- Tela 2: vídeo curto da Dra.: “O guia Canetas Emagrecedoras explica como usar com segurança, passo a passo.”
+- Tela 3: adesivo de link para a página do guia e a frase: “Bônus: Kit Prático com diário de doses e checklists.”
