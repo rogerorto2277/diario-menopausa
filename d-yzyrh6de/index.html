@@ -116,7 +116,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 8px;}
 .chips{display:flex;flex-wrap:wrap;gap:8px;}
 .chip{padding:9px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--ink-soft);}
 .chip.on{background:var(--navy);border-color:var(--navy);color:var(--gold-soft);}
-textarea,input[type=text],select{width:100%;font:inherit;font-size:15px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);}
+textarea,input[type=text],input[type=date],select{width:100%;font:inherit;font-size:15px;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);}
 textarea{min-height:84px;resize:vertical;}
 .saved{font-size:12px;color:var(--mute);text-align:center;margin:4px 0 10px;}
 
@@ -184,6 +184,22 @@ table.rt td.n{font-weight:600;color:var(--navy);}
 .disc{font-size:11px;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:16px;padding-top:10px;line-height:1.5;}
 .hl{background:var(--cream-2);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 8px 8px 0;font-size:13px;margin-top:6px;}
 
+/* tratamentos */
+.tr{padding:14px 0;border-top:1px solid var(--line);}
+.tr:first-of-type{border-top:0;padding-top:4px;}
+.tr-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.tr-h b{font-size:15px;color:var(--navy);}
+.tn{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--gold-soft);font-size:12px;font-weight:700;align-items:center;justify-content:center;font-style:normal;flex:none;}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--teal-wash);color:var(--teal-deep);}
+.tr small{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:5px;}
+.tr .fx{margin-top:8px;font-size:13px;background:var(--cream-2);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:8px 10px;}
+.tr .fx0{font-size:12.5px;color:var(--ink-soft);border-left-color:var(--line);}
+.tr .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.tr .acts button{padding:9px 13px;border-radius:10px;font-size:12.5px;font-weight:700;background:#fff;border:1.5px solid var(--line);color:var(--navy);}
+.tr .acts .del{color:var(--rose);}
+.mklist{list-style:none;margin:8px 0 0;padding:0;font-size:12px;color:var(--ink-soft);}
+.mklist li{margin-top:3px;}
+.mklist b{display:inline-flex;width:17px;height:17px;border-radius:50%;background:var(--navy);color:var(--gold-soft);font-size:10.5px;align-items:center;justify-content:center;margin-right:5px;}
 /* ajustes */
 .opt{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;}
 .opt:first-of-type{border-top:0;}
@@ -275,9 +291,9 @@ var QUESTIONS = [
    ARMAZENAMENTO (localStorage com fallback em memória)
    ================================================================ */
 var mem = null, warned = false;
-function blank(){ return {v:1, name:'', tracked:null, entries:{}, demo:false}; }
+function blank(){ return {v:1, name:'', tracked:null, entries:{}, treat:[], demo:false}; }
 function load(){
-  try{ var r = localStorage.getItem(KEY); if(r){ var o = JSON.parse(r); if(o && o.entries) return o; } }catch(e){}
+  try{ var r = localStorage.getItem(KEY); if(r){ var o = JSON.parse(r); if(o && o.entries){ if(!Array.isArray(o.treat)) o.treat=[]; return o; } } }catch(e){}
   return mem || blank();
 }
 var S = load();
@@ -328,7 +344,7 @@ function streak(){
 /* ================================================================
    ESTADO DA INTERFACE
    ================================================================ */
-var UI = { view:'hoje', date:todayStr(), cal:null, period:30, extras:false };
+var UI = { view:'hoje', date:todayStr(), cal:null, period:30, extras:false, tf:{name:'', kind:'medicamento', dose:'', start:todayStr(), end:''} };
 (function(){ var t=parse(UI.date); UI.cal={y:t.getFullYear(), m:t.getMonth()}; })();
 
 function ensureEntry(d){
@@ -347,9 +363,10 @@ var ICONS = {
   hoje:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
   historico:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
   relatorio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>',
+  tratamentos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5l-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7z"/><path d="M8.5 8.5l7 7"/></svg>',
   ajustes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'
 };
-var TABS = [['hoje','Hoje'],['historico','Histórico'],['relatorio','Relatório'],['ajustes','Ajustes']];
+var TABS = [['hoje','Hoje'],['historico','Histórico'],['tratamentos','Tratamentos'],['relatorio','Relatório'],['ajustes','Ajustes']];
 function renderTabs(){
   $('#tabs').innerHTML = TABS.map(function(t){
     return '<button class="tab'+(UI.view===t[0]?' on':'')+'" data-act="tab" data-v="'+t[0]+'" aria-current="'+(UI.view===t[0]?'page':'false')+'">'+ICONS[t[0]]+'<span>'+t[1]+'</span></button>';
@@ -420,6 +437,12 @@ function viewHoje(){
   h += '<section class="card"><h2>Anotações</h2><p class="sub">Algo que você quer lembrar de contar na consulta.</p>'+
     '<textarea id="note" placeholder="Ex.: acordei 3 vezes de madrugada; discussão no trabalho…" maxlength="600">'+esc(e?e.note:'')+'</textarea></section>';
 
+  /* tratamentos em uso neste dia */
+  var tnow = treatList().filter(function(t){ return activeOn(t,d); });
+  h += '<section class="card"><h2>Tratamentos</h2>'+
+    (tnow.length ? '<p class="sub">Em uso neste dia: <b>'+tnow.map(function(t){ return esc(t.name); }).join('</b>, <b>')+'</b>.</p>' : '<p class="sub">Use esta área para anotar medicamentos, hormônios e suplementos e ver o efeito no gráfico.</p>')+
+    '<button class="more" data-act="tab" data-v="tratamentos">'+(tnow.length?'Gerenciar tratamentos':'+ Registrar um tratamento')+'</button></section>';
+
   h += '<p class="saved">'+(e?'✓ Salvo automaticamente neste aparelho':'Nada é salvo até você marcar alguma opção')+'</p>';
   return h;
 }
@@ -437,8 +460,36 @@ function demoBanner(){
 /* ================================================================
    GRÁFICO (SVG): intensidade (linha) + ondas de calor (barras)
    ================================================================ */
+/* ---------- tratamentos (medicamentos, hormônios, suplementos) ---------- */
+var KINDS = [['medicamento','Medicamento'],['hormonio','Hormônio'],['suplemento','Suplemento'],['outro','Outro']];
+function kindName(k){ for(var i=0;i<KINDS.length;i++){ if(KINDS[i][0]===k) return KINDS[i][1]; } return 'Outro'; }
+function treatList(){
+  return (S.treat||[]).slice().sort(function(a,b){ return a.start<b.start?-1 : a.start>b.start?1 : (a.id<b.id?-1:1); });
+}
+function treatNum(t){ var l=treatList(); for(var i=0;i<l.length;i++){ if(l[i].id===t.id) return i+1; } return 0; }
+function activeOn(t,d){ return t.start<=d && (!t.end || t.end>=d); }
+function durTxt(n){
+  if(n<1) return 'menos de 1 dia';
+  if(n<14) return n+(n===1?' dia':' dias');
+  if(n<60) return Math.round(n/7)+' semanas';
+  return Math.round(n/30)+' meses';
+}
+/* compara os 30 dias antes do início com o período de uso (precisa de 5+ dias registrados em cada lado) */
+function treatEffect(t){
+  var endD = t.end || todayStr(), b=[], a=[], bh=[], ah=[], i, d, e, p;
+  for(i=1;i<=30;i++){ d=addDays(t.start,-i); e=S.entries[d]; if(e){ p=dayPct(e); if(p!==null){ b.push(p); bh.push(e.hf||0); } } }
+  var n = diffDays(t.start,endD);
+  for(i=0;i<=n;i++){ d=addDays(t.start,i); e=S.entries[d]; if(e){ p=dayPct(e); if(p!==null){ a.push(p); ah.push(e.hf||0); } } }
+  if(b.length<5 || a.length<5) return null;
+  function avg(x){ return x.reduce(function(s,v){return s+v;},0)/x.length; }
+  var pb=Math.round(avg(b)), pa=Math.round(avg(a)), df=pa-pb;
+  return {nb:b.length, na:a.length, pb:pb, pa:pa, hb:round1(avg(bh)), ha:round1(avg(ah)),
+          txt: df<=-5?'menos intensos' : df>=5?'mais intensos' : 'parecidos'};
+}
+function fx2(x){ return String(x).replace('.',','); }
+
 function chart(start, end){
-  var days = diffDays(start,end)+1, W=640, H=210, L=34, R=10, T=14, B=26;
+  var days = diffDays(start,end)+1, W=640, H=222, L=34, R=10, T=26, B=26;
   var iw = W-L-R, ih = H-T-B;
   var maxHf = 4; var i, d, e;
   for(i=0;i<days;i++){ e=S.entries[addDays(start,i)]; if(e && e.hf>maxHf) maxHf=e.hf; }
@@ -459,13 +510,29 @@ function chart(start, end){
   if(cur.length) seg.push(cur);
   seg.forEach(function(sg){ if(sg.length>1) s += '<polyline points="'+sg.map(function(p){return round1(p[0])+','+round1(p[1]);}).join(' ')+'" fill="none" stroke="#8a6b23" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'; });
   seg.forEach(function(sg){ sg.forEach(function(p){ s += '<circle cx="'+round1(p[0])+'" cy="'+round1(p[1])+'" r="3.2" fill="#c8a253" stroke="#fff" stroke-width="1.2"/>'; }); });
+  /* marcas de tratamento: início (círculo cheio) e término (círculo vazado) */
+  var mk = [];
+  treatList().forEach(function(t,ix){
+    if(t.start>=start && t.start<=end) mk.push({d:t.start, n:ix+1, k:'s', t:t});
+    if(t.end && t.end>=start && t.end<=end) mk.push({d:t.end, n:ix+1, k:'e', t:t});
+  });
+  mk.forEach(function(m){
+    var x = round1(X(diffDays(start,m.d)));
+    s += '<line x1="'+x+'" x2="'+x+'" y1="'+(T-4)+'" y2="'+(T+ih)+'" stroke="#1b2a4a" stroke-width="1.4" stroke-dasharray="4 3" opacity=".6"/>'+
+         '<circle cx="'+x+'" cy="11" r="9" fill="'+(m.k==='s'?'#1b2a4a':'#fff')+'" stroke="#1b2a4a" stroke-width="1.6"/>'+
+         '<text x="'+x+'" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="'+(m.k==='s'?'#f3e3b0':'#1b2a4a')+'">'+m.n+'</text>';
+  });
   /* eixo x */
   [0, Math.floor((days-1)/2), days-1].forEach(function(k,idx){
     if(idx>0 && k===0) return;
     s += '<text x="'+X(k)+'" y="'+(H-6)+'" text-anchor="'+(k===0?'start':k===days-1?'end':'middle')+'" font-size="11" fill="#8b93a5">'+fmtShort(addDays(start,k))+'</text>';
   });
   s += '</svg>';
-  s += '<div class="legend" style="margin-top:4px"><span><i style="background:#c8a253;border-radius:50%"></i>Intensidade dos sintomas (%)</span><span><i style="background:#5fc9b6;opacity:.6"></i>Ondas de calor (barras)</span></div>';
+  s += '<div class="legend" style="margin-top:4px"><span><i style="background:#c8a253;border-radius:50%"></i>Intensidade dos sintomas (%)</span><span><i style="background:#5fc9b6;opacity:.6"></i>Ondas de calor (barras)</span>'+
+       (mk.length?'<span><i style="background:#1b2a4a;border-radius:50%"></i>Início de tratamento</span><span><i style="background:#fff;border:1.6px solid #1b2a4a;border-radius:50%"></i>Fim</span>':'')+'</div>';
+  if(mk.length){
+    s += '<ul class="mklist">'+mk.map(function(m){ return '<li><b>'+m.n+'</b> '+esc(m.t.name)+' — '+(m.k==='s'?'início':'fim')+' em '+fmtFull(m.d)+'</li>'; }).join('')+'</ul>';
+  }
   return s;
 }
 
@@ -503,6 +570,54 @@ function viewHistorico(){
 /* ================================================================
    RELATÓRIO
    ================================================================ */
+function viewTratamentos(){
+  var h = S.demo ? demoBanner() : '', f = UI.tf, today = todayStr(), l = treatList();
+
+  h += '<section class="card"><h2>Registrar tratamento</h2><p class="sub">Anote medicamentos, hormônios e suplementos que você usa, com a data de início. O gráfico e o relatório passam a mostrar como os sintomas se comportam depois.</p>'+
+    '<div class="field"><b>Nome</b><input type="text" id="tr-name" maxlength="60" placeholder="Ex.: adesivo de estradiol" value="'+esc(f.name)+'" autocomplete="off"></div>'+
+    '<div class="field"><b>Tipo</b><div class="chips">'+KINDS.map(function(k){ return '<button class="chip'+(f.kind===k[0]?' on':'')+'" aria-pressed="'+(f.kind===k[0]?'true':'false')+'" data-act="tr-kind" data-v="'+k[0]+'">'+k[1]+'</button>'; }).join('')+'</div></div>'+
+    '<div class="field"><b>Dose ou como usa</b><small>Opcional. Como a sua médica orientou.</small><input type="text" id="tr-dose" maxlength="60" placeholder="Ex.: 1 adesivo, 2 vezes por semana" value="'+esc(f.dose)+'" autocomplete="off"></div>'+
+    '<div class="field"><b>Quando começou</b><input type="date" id="tr-start" value="'+esc(f.start)+'" max="'+today+'"></div>'+
+    '<div class="field"><b>Quando terminou</b><small>Deixe em branco se você ainda usa.</small><input type="date" id="tr-end" value="'+esc(f.end)+'" max="'+today+'"></div>'+
+    '<button class="btn block" style="margin-top:16px" data-act="tr-add">Adicionar tratamento</button>'+
+    '<p class="small" style="margin-top:10px">Este registro serve só para você acompanhar o que a sua médica orientou. Não use para iniciar, suspender ou mudar um tratamento por conta própria.</p></section>';
+
+  h += '<section class="card"><h2>Meus tratamentos</h2>';
+  if(!l.length){
+    h += '<div class="empty"><b>Nenhum tratamento registrado</b>Quando você adicionar um, ele aparece aqui e marcado no gráfico do histórico e do relatório.</div>';
+  } else {
+    h += '<p class="sub">Os números são as marcas no gráfico.</p>';
+    l.forEach(function(t,ix){
+      var fx = treatEffect(t), n = diffDays(t.start, t.end||today);
+      h += '<div class="tr"><div class="tr-h"><i class="tn">'+(ix+1)+'</i><b>'+esc(t.name)+'</b><span class="tag">'+kindName(t.kind)+'</span></div>'+
+        '<small>'+(t.dose?esc(t.dose)+' · ':'')+'Início em '+fmtFull(t.start)+' · '+(t.end?'terminou em '+fmtFull(t.end)+' ('+durTxt(n)+' de uso)':'em uso há '+durTxt(n))+'</small>';
+      if(fx){
+        h += '<div class="fx"><b>Antes:</b> intensidade média '+fx.pb+'% · <b>Depois:</b> '+fx.pa+'%<br>Ondas de calor por dia: '+fx2(fx.hb)+' → '+fx2(fx.ha)+
+             '<br><span class="small">Com base em '+fx.nb+' dias registrados antes e '+fx.na+' durante o uso. Outros fatores também mudam com o tempo, então use isto como assunto para a consulta, não como conclusão.</span></div>';
+      } else {
+        h += '<div class="fx fx0">O comparativo aparece quando houver pelo menos 5 dias registrados nos 30 dias antes do início e 5 dias durante o uso.</div>';
+      }
+      h += '<div class="acts">'+(t.end?'':'<button data-act="tr-end" data-v="'+t.id+'">Marcar como terminado hoje</button>')+'<button class="del" data-act="tr-del" data-v="'+t.id+'">Excluir</button></div></div>';
+    });
+  }
+  h += '</section>';
+  return h;
+}
+
+function treatReport(r){
+  var l = treatList().filter(function(t){ return t.start<=r.end && (!t.end || t.end>=r.start); });
+  if(!l.length) return '';
+  var h = '<h3>Tratamentos no período</h3><table class="rt"><thead><tr><th>Tratamento</th><th>Início</th><th>Situação</th><th>Sintomas antes → depois</th></tr></thead><tbody>'+
+    l.map(function(t){
+      var fx = treatEffect(t), nm = treatNum(t);
+      return '<tr><td class="n"><b>'+nm+'</b> '+esc(t.name)+'<br><small>'+kindName(t.kind)+(t.dose?' · '+esc(t.dose):'')+'</small></td>'+
+        '<td>'+fmtFull(t.start)+'</td><td>'+(t.end?'terminou em '+fmtFull(t.end):'em uso')+'</td>'+
+        '<td>'+(fx?('intensidade '+fx.pb+'% → '+fx.pa+'% ('+fx.txt+')<br><small>ondas de calor/dia: '+fx2(fx.hb)+' → '+fx2(fx.ha)+'</small>'):'<small>dados insuficientes</small>')+'</td></tr>';
+    }).join('')+'</tbody></table>'+
+    '<p class="note" style="margin-top:6px">Compara os 30 dias antes do início com o período de uso. Sono, estresse e rotina também mudam com o tempo; este quadro é um apoio para conversar com a médica, não prova de efeito do tratamento.</p>';
+  return h;
+}
+
 function compute(period){
   var today = todayStr(), start = addDays(today, -(period-1)), days=[], i, e;
   for(i=0;i<period;i++){ var d=addDays(start,i); if(S.entries[d]) days.push(d); }
@@ -587,6 +702,7 @@ function reportHtml(r){
   else h += '<p class="note" style="margin-top:8px">Com mais dias registrados (pelo menos 5 em cada metade do período), o relatório mostra se os sintomas estão melhorando ou piorando.</p>';
 
   h += '<h3>Evolução</h3>'+chart(r.start, r.end);
+  h += treatReport(r);
 
   h += '<h3>Sintomas mais presentes</h3><table class="rt"><thead><tr><th>Sintoma</th><th>Intensidade média</th><th>Dias moderado/forte</th><th>Dias com algum sintoma</th></tr></thead><tbody>'+
     r.sym.slice(0,8).map(function(s){
@@ -611,7 +727,9 @@ function reportHtml(r){
     h += '<h3>Anotações recentes</h3><ul>'+r.notes.map(function(d){ return '<li><b>'+fmtShort(d)+'</b> — '+esc(S.entries[d].note.trim())+'</li>'; }).join('')+'</ul>';
   }
 
-  h += '<h3>Perguntas para levar à consulta</h3><ul class="ques">'+QUESTIONS.map(function(q){ return '<li>'+esc(q)+'</li>'; }).join('')+'</ul>';
+  var qs = QUESTIONS.slice();
+  if(treatList().some(function(t){ return t.start<=r.end && (!t.end || t.end>=r.start); })) qs.unshift('Os tratamentos que uso estão ajudando? Devo manter, ajustar ou mudar alguma coisa?');
+  h += '<h3>Perguntas para levar à consulta</h3><ul class="ques">'+qs.map(function(q){ return '<li>'+esc(q)+'</li>'; }).join('')+'</ul>';
 
   h += '<p class="disc"><b>Importante:</b> este relatório é um registro pessoal feito por você e tem finalidade educativa e informativa. Ele não é um diagnóstico e não substitui consulta, avaliação clínica ou orientação individualizada. '+
        'Em caso de sintomas intensos, sangramento após a menopausa, dor persistente ou qualquer situação que preocupe, procure atendimento médico.<br>'+
@@ -637,6 +755,8 @@ function summaryText(r){
     (r.trend?('Tendência: sintomas '+r.trend.txt+' ('+r.trend.a+'% → '+r.trend.b+'%)\n'):'')+
     'Sintomas mais presentes: '+r.sym.slice(0,5).map(function(s){ return s.n+' ('+String(s.avg).replace('.',',')+'/3)'; }).join('; ')+'\n'+
     (r.bleed.length?('Sangramentos: '+r.bleed.length+' dia(s)\n'):'');
+  var tl = treatList().filter(function(x){ return x.start<=r.end && (!x.end || x.end>=r.start); });
+  if(tl.length) t += 'Tratamentos: '+tl.map(function(x){ var fx=treatEffect(x); return x.name+(x.dose?' ('+x.dose+')':'')+', início '+fmtFull(x.start)+(x.end?', fim '+fmtFull(x.end):', em uso')+(fx?'; sintomas '+fx.pb+'% → '+fx.pa+'%':''); }).join(' | ')+'\n';
   return t;
 }
 
@@ -815,7 +935,7 @@ function render(){
   var g = gateState();
   if(g.modo==='ativar' || g.modo==='bloqueado' || g.modo==='conferir' || (UI.ativarTela && !LIC)){ renderGate(g); return; }
   var tb = document.querySelector('.tabs'); if(tb) tb.style.display = '';
-  var v = UI.view, html = v==='hoje'?viewHoje() : v==='historico'?viewHistorico() : v==='relatorio'?viewRelatorio() : viewAjustes();
+  var v = UI.view, html = v==='hoje'?viewHoje() : v==='historico'?viewHistorico() : v==='tratamentos'?viewTratamentos() : v==='relatorio'?viewRelatorio() : viewAjustes();
   $('#app').innerHTML = '<div class="view">'+html+'</div>';
   renderTabs();
 }
@@ -845,6 +965,25 @@ document.addEventListener('click', function(ev){
   if(act==='trig'){ e=ensureEntry(d); var i = e.tg.indexOf(v); if(i>=0) e.tg.splice(i,1); else e.tg.push(v); save(); keepScroll(render); return; }
   if(act==='cal'){ var m = UI.cal.m + +v, y = UI.cal.y; if(m<0){m=11;y--;} if(m>11){m=0;y++;} UI.cal={y:y,m:m}; render(); return; }
   if(act==='period'){ UI.period=+v; render(); return; }
+  if(act==='tr-kind'){ UI.tf.kind = v; keepScroll(render); return; }
+  if(act==='tr-add'){
+    var f = UI.tf, nm = (f.name||'').trim();
+    if(!nm){ toast('Escreva o nome do tratamento'); var i1=$('#tr-name'); if(i1) i1.focus(); return; }
+    if(!f.start){ toast('Informe quando começou'); return; }
+    if(f.start>todayStr()){ toast('A data de início não pode ser no futuro'); return; }
+    if(f.end && f.end<f.start){ toast('O término não pode ser antes do início'); return; }
+    S.treat.push({id:Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36), name:nm.slice(0,60), kind:f.kind, dose:(f.dose||'').trim().slice(0,60), start:f.start, end:f.end||''});
+    UI.tf = {name:'', kind:f.kind, dose:'', start:todayStr(), end:''};
+    save(); render(); window.scrollTo(0,0); toast('Tratamento registrado'); return;
+  }
+  if(act==='tr-end'){
+    S.treat.forEach(function(t){ if(t.id===v){ t.end = todayStr(); if(t.end<t.start) t.end=t.start; } });
+    save(); keepScroll(render); toast('Marcado como terminado'); return;
+  }
+  if(act==='tr-del'){
+    if(confirm('Excluir este tratamento? Os registros de sintomas continuam guardados.')){ S.treat = S.treat.filter(function(t){ return t.id!==v; }); save(); keepScroll(render); toast('Tratamento excluído'); }
+    return;
+  }
   if(act==='print'){ window.print(); return; }
   if(act==='copy'){
     var txt = summaryText(compute(UI.period));
@@ -878,7 +1017,7 @@ document.addEventListener('change', function(ev){
       try{
         var o = JSON.parse(rd.result);
         if(!o || typeof o.entries!=='object') throw new Error('x');
-        if(confirm('Restaurar este backup? Os registros atuais serão substituídos.')){ S = o; if(!S.v) S.v=1; save(); render(); toast('Backup restaurado'); }
+        if(confirm('Restaurar este backup? Os registros atuais serão substituídos.')){ S = o; if(!S.v) S.v=1; if(!Array.isArray(S.treat)) S.treat=[]; save(); render(); toast('Backup restaurado'); }
       }catch(x){ toast('Arquivo de backup inválido'); }
     };
     rd.readAsText(el.files[0]);
@@ -888,6 +1027,10 @@ document.addEventListener('input', function(ev){
   var el = ev.target;
   if(el.id==='note'){ var e=ensureEntry(UI.date); e.note = el.value.slice(0,600); save(); }
   if(el.id==='name'){ S.name = el.value.slice(0,60); save(); }
+  if(el.id==='tr-name') UI.tf.name = el.value;
+  if(el.id==='tr-dose') UI.tf.dose = el.value;
+  if(el.id==='tr-start') UI.tf.start = el.value;
+  if(el.id==='tr-end') UI.tf.end = el.value;
 });
 function fallbackCopy(txt){
   var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
@@ -897,7 +1040,7 @@ function fallbackCopy(txt){
 /* início: rota pela URL (#hoje, #historico, #relatorio, #ajustes) + ?demo para testes */
 (function init(){
   var hash = (location.hash||'').replace('#','');
-  if(['hoje','historico','relatorio','ajustes'].indexOf(hash)>=0) UI.view = hash;
+  if(['hoje','historico','tratamentos','relatorio','ajustes'].indexOf(hash)>=0) UI.view = hash;
   if(SHOW_DEMO && /[?&]demo\b/.test(location.search) && !Object.keys(S.entries).length) loadDemo();
   render();
   licConferirEmFundo(gateState().modo==='conferir');
