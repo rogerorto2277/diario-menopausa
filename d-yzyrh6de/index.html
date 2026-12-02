@@ -711,7 +711,7 @@ function loadDemo(){
 var LIC_KEY = 'diario-licenca-v1';
 var LIC_API = 'https://n8n.patriciamiranda.com.br/webhook/diario-licenca';
 var LIC_RENOVAR = 'https://pay.hotmart.com/E108721089Y';
-var GRACA_ATE = '2026-12-20T23:59:59-03:00';   /* quem já usa entra sem ativar até essa data */
+var GRACA_ATE = '2020-01-01T00:00:00-03:00';   /* carência encerrada: ainda não havia compradoras, então a ativação é exigida desde o início */
 var LIC = (function(){ try{ var r = localStorage.getItem(LIC_KEY); return r ? JSON.parse(r) : null; }catch(e){ return null; } })();
 function saveLic(){ try{ localStorage.setItem(LIC_KEY, JSON.stringify(LIC)); }catch(e){} }
 function aparelhoId(){
