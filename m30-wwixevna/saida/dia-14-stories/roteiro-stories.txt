@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 14)
+
+- Tela 1: o card da caixinha de perguntas (pronto), com o adesivo “Perguntas”.
+- Tela 2: a Dra. responde as 2 perguntas mais repetidas, em vídeo curto.
+- Tela 3: repetir a chamada para o guia, com o adesivo de link.

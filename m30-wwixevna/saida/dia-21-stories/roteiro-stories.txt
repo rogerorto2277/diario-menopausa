@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 21)
+
+- Tela 1: o card da caixinha de perguntas (pronto), com o adesivo “Perguntas”.
+- Tela 2: enquete: “Você já fez mamografia este ano?” com Sim e Ainda não.
+- Tela 3: a Dra. responde 2 perguntas e lembra: “Quais exames fazer é decisão da sua médica.”

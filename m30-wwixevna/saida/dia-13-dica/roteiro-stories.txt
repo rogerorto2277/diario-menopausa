@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 13)
+
+- Tela 1: o card de oferta (já pronto).
+- Tela 2: a Dra. diz: “Chegar com as perguntas certas muda a consulta.”
+- Tela 3: adesivo de link para o guia, com a chamada: “As perguntas para a consulta estão no meu guia.”

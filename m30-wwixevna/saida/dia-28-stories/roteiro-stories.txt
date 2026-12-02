@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 28)
+
+- Tela 1: o card da caixinha de perguntas (pronto), com o adesivo “Perguntas”.
+- Tela 2: a Dra. compartilha 2 respostas bonitas, com autorização (sem nome, se a pessoa preferir).
+- Tela 3: agradecimento e chamada final para o guia, com o adesivo de link.

@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 20)
+
+- Tela 1: o card de oferta (já pronto).
+- Tela 2: a Dra. mostra, em vídeo curto, um exercício simples de força, ou fala por que treinar é importante.
+- Tela 3: adesivo de link para o guia, com a chamada: “No guia eu explico como o corpo muda e o que fazer.”

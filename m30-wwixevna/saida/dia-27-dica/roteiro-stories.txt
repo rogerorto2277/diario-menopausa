@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 27)
+
+- Tela 1: o card de oferta (já pronto).
+- Tela 2: gravação de tela do app Equilibra com dados fictícios, mostrando o registro do dia e o relatório.
+- Tela 3: adesivo de link para o guia, com a chamada: “O Equilibra vem de bônus no guia de menopausa.”

@@ -1,0 +1,5 @@
+﻿ROTEIRO DOS STORIES (dia 06)
+
+- Tela 1: o card de oferta (já pronto) com a pergunta: “Quer chegar na consulta com tudo organizado?”
+- Tela 2: vídeo curto da Dra. dizendo: “O guia Menopausa: o que ninguém te contou ajuda você a entender o que está acontecendo e a levar as perguntas certas.”
+- Tela 3: adesivo de link para a página do ebook e a frase: “Bônus: app Equilibra, com 12 meses de acesso.”
