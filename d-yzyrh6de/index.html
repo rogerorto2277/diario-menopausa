@@ -206,6 +206,30 @@ table.rt td.n{font-weight:600;color:var(--navy);}
 .mrow small{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
 .mrow .del,.lnk{font-size:12.5px;font-weight:700;color:var(--rose);padding:8px 10px;border-radius:10px;}
 .lnk{color:var(--ink-soft);text-decoration:underline;padding:6px 0;margin-top:6px;}
+.imcbox{position:relative;margin:14px 0 6px;padding:14px 14px 12px;border-radius:16px;border:1px solid var(--line);background:#faf6ea;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.imcbox>i{font-style:normal;font-size:30px;width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #c8a253;display:flex;align-items:center;justify-content:center;flex:none}
+.imcbox>span{flex:1;min-width:0}
+.imcbox>span b{display:block;font-family:Georgia,serif;font-size:36px;line-height:1;color:#1b2a4a}
+.imcbox>span strong{display:block;font-size:14.5px;margin-top:2px;color:#1b2a4a}
+.imcbox>span small{display:block;color:#6b7385;font-size:12.5px;margin-top:2px}
+.imcbox.vazio{background:#f4f1e8;border-style:dashed}
+.imcbox.vazio>i{opacity:.55;border-color:#d8d2c0}
+.imcbox.low{background:#eaf3fb;border-color:#9cc3e6}
+.imcbox.ok{background:#e9f6ef;border-color:#8fd0aa}
+.imcbox.mid{background:#fff3df;border-color:#f0c277}
+.imcbox.high{background:#fdeaea;border-color:#e8a3a3}
+.imcscale{position:relative;flex:0 0 100%;height:10px;border-radius:99px;background:linear-gradient(90deg,#7fb6e6 0%,#7fb6e6 14%,#6fcf97 14%,#6fcf97 40%,#f2c35b 40%,#f2c35b 60%,#ee9b6b 60%,#e36a6a 100%)}
+.imcscale em{position:absolute;top:-4px;width:6px;height:18px;margin-left:-3px;border-radius:3px;background:#1b2a4a;box-shadow:0 0 0 2px #fff}
+.imclab{position:relative;flex:0 0 100%;height:14px;margin-top:-4px;font-size:11px;color:#6b7385}
+.imclab span{position:absolute;transform:translateX(-50%)}
+.imclab span:last-child{transform:translateX(-100%)}
+.imcnote{flex:0 0 100%;margin:4px 0 0;font-size:12px;color:#6b7385}
+.imc{display:flex;gap:14px;align-items:center;background:#faf6ea;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.imc b{font-family:Georgia,serif;font-size:34px;line-height:1;color:#1b2a4a}
+.imc span{font-size:14px}
+.imc small{display:block;color:#6b7385;font-size:12px;margin-top:2px}
+.btn.wa{background:#1f9d57;color:#fff;border-color:#1f9d57}
+.sh{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8a6b23;margin:16px 0 6px}
 .exrow{padding:14px 0;border-top:1px solid var(--line);}
 .exrow:first-of-type{border-top:0;padding-top:4px;}
 .exh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
@@ -301,8 +325,8 @@ var MOODS = [['😞','Ruim'],['😕','Fraco'],['😐','Ok'],['🙂','Bom'],['�
 var QUESTIONS = [
   'Em que fase você considera que eu estou, e por quê?',
   'Existem opções para as ondas de calor além de “aguentar”?',
-  'Este exame vai mudar a minha conduta ou é só para acompanhar?',
-  'Se o resultado vier alterado, qual é o próximo passo?',
+  'Os medicamentos e suplementos que uso estão adequados? Algum deles pode interferir nos meus sintomas ou entre si?',
+  'Meu peso, minha circunferência abdominal e meu IMC pedem algum cuidado?',
   'O que pode ser feito para melhorar o meu sono?'
 ];
 
@@ -310,11 +334,13 @@ var QUESTIONS = [
    ARMAZENAMENTO (localStorage com fallback em memória)
    ================================================================ */
 var mem = null, warned = false;
-function blank(){ return {v:1, name:'', tracked:null, entries:{}, treat:[], medidas:[], exames:{}, demo:false}; }
+function blank(){ return {v:1, name:'', tracked:null, entries:{}, treat:[], medidas:[], altura:null, zap:'', demo:false}; }
 function shape(o){
   if(!Array.isArray(o.treat)) o.treat=[];
   if(!Array.isArray(o.medidas)) o.medidas=[];
-  if(!o.exames || typeof o.exames!=='object' || Array.isArray(o.exames)) o.exames={};
+  delete o.exames;
+  if(o.altura!=null){ var al=+o.altura; o.altura = (al>=100 && al<=220) ? al : null; } else o.altura=null;
+  if(typeof o.zap!=='string') o.zap='';
   return o;
 }
 function load(){
@@ -369,7 +395,7 @@ function streak(){
 /* ================================================================
    ESTADO DA INTERFACE
    ================================================================ */
-var UI = { view:'hoje', date:todayStr(), cal:null, period:30, extras:false, saude:'trat', tf:{name:'', kind:'medicamento', dose:'', start:todayStr(), end:''}, mf:{date:todayStr(), peso:'', pas:'', pad:''} };
+var UI = { view:'hoje', date:todayStr(), cal:null, period:30, extras:false, saude:'trat', tf:{name:'', kind:'medicamento', dose:'', why:'', start:'', end:''}, mf:{date:todayStr(), peso:'', alt:(S.altura!=null?String(S.altura):''), cab:''} };
 (function(){ var t=parse(UI.date); UI.cal={y:t.getFullYear(), m:t.getMonth()}; })();
 
 function ensureEntry(d){
@@ -464,13 +490,6 @@ function viewHoje(){
 
   /* resumo do mês (só quando está vendo o dia de hoje) */
   if(d===today) h += monthCard(true);
-
-  /* lembrete de exames próximos ou atrasados */
-  var due = examDue();
-  if(due.length){
-    h += '<section class="card"><h2>Exames</h2><ul class="mlist">'+due.map(function(x){ return '<li><b>'+esc(x.n)+'</b>: '+x.st.txt+'</li>'; }).join('')+'</ul>'+
-      '<button class="more" data-act="tab" data-v="tratamentos" data-sub="exa">Ver exames</button></section>';
-  }
 
   /* tratamentos em uso neste dia */
   var tnow = treatList().filter(function(t){ return activeOn(t,d); });
@@ -606,113 +625,120 @@ function viewHistorico(){
 /* ================================================================
    RELATÓRIO
    ================================================================ */
+function startTxt(t){ return t.sd ? 'data não informada' : fmtFull(t.start); }
+function trItem(t){
+  var today = todayStr(), fx = t.sd ? null : treatEffect(t), n = t.sd ? 0 : diffDays(t.start, t.end||today);
+  var h = '<div class="tr"><div class="tr-h"><i class="tn">'+treatNum(t)+'</i><b>'+esc(t.name)+'</b><span class="tag">'+kindName(t.kind)+'</span></div>'+
+    '<small>'+(t.dose?esc(t.dose)+' · ':'')+(t.why?'para '+esc(t.why)+' · ':'')+
+    (t.sd ? 'início não informado · '+(t.end?'terminou em '+fmtFull(t.end):'em uso')
+          : 'início em '+fmtFull(t.start)+' · '+(t.end?'terminou em '+fmtFull(t.end)+' ('+durTxt(n)+' de uso)':'em uso há '+durTxt(n)))+'</small>';
+  if(fx){
+    h += '<div class="fx"><b>Antes:</b> intensidade média '+fx.pb+'% · <b>Depois:</b> '+fx.pa+'%<br>Ondas de calor por dia: '+fx2(fx.hb)+' → '+fx2(fx.ha)+
+         '<br><span class="small">Com base em '+fx.nb+' dias registrados antes e '+fx.na+' durante o uso. Outros fatores também mudam com o tempo, então use isto como assunto para a consulta, não como conclusão.</span></div>';
+  } else if(!t.sd){
+    h += '<div class="fx fx0">O comparativo aparece quando houver pelo menos 5 dias registrados nos 30 dias antes do início e 5 dias durante o uso.</div>';
+  }
+  h += '<div class="acts">'+(t.end?'':'<button data-act="tr-end" data-v="'+t.id+'">Marcar como terminado hoje</button>')+'<button class="del" data-act="tr-del" data-v="'+t.id+'">Excluir</button></div></div>';
+  return h;
+}
 function viewTrat(){
   var h = '', f = UI.tf, today = todayStr(), l = treatList();
+  var uso = l.filter(function(t){ return !t.end; }), ja = l.filter(function(t){ return t.end; });
 
-  h += '<section class="card"><h2>Registrar tratamento</h2><p class="sub">Anote medicamentos, hormônios e suplementos que você usa, com a data de início. O gráfico e o relatório passam a mostrar como os sintomas se comportam depois.</p>'+
-    '<div class="field"><b>Nome</b><input type="text" id="tr-name" maxlength="60" placeholder="Ex.: adesivo de estradiol" value="'+esc(f.name)+'" autocomplete="off"></div>'+
+  h += '<section class="card"><h2>Adicionar medicamento</h2><p class="sub">Anote tudo o que você usa: remédios de uso contínuo ou pontual, hormônios, vitaminas e suplementos. Assim a sua médica vê o quadro completo.</p>'+
+    '<div class="field"><b>Nome</b><input type="text" id="tr-name" maxlength="60" placeholder="Ex.: losartana, adesivo de estradiol, vitamina D" value="'+esc(f.name)+'" autocomplete="off"></div>'+
     '<div class="field"><b>Tipo</b><div class="chips">'+KINDS.map(function(k){ return '<button class="chip'+(f.kind===k[0]?' on':'')+'" aria-pressed="'+(f.kind===k[0]?'true':'false')+'" data-act="tr-kind" data-v="'+k[0]+'">'+k[1]+'</button>'; }).join('')+'</div></div>'+
-    '<div class="field"><b>Dose ou como usa</b><small>Opcional. Como a sua médica orientou.</small><input type="text" id="tr-dose" maxlength="60" placeholder="Ex.: 1 adesivo, 2 vezes por semana" value="'+esc(f.dose)+'" autocomplete="off"></div>'+
-    '<div class="field"><b>Quando começou</b><input type="date" id="tr-start" value="'+esc(f.start)+'" max="'+today+'"></div>'+
+    '<div class="field"><b>Dose e como usa</b><small>Opcional. Como está na receita. Ex.: 50 mg, 1 comprimido de manhã.</small><input type="text" id="tr-dose" maxlength="60" placeholder="Ex.: 1 comprimido de manhã" value="'+esc(f.dose)+'" autocomplete="off"></div>'+
+    '<div class="field"><b>Para que você usa</b><small>Opcional.</small><input type="text" id="tr-why" maxlength="80" placeholder="Ex.: pressão alta, ondas de calor" value="'+esc(f.why)+'" autocomplete="off"></div>'+
+    '<div class="field"><b>Quando começou</b><small>Se não lembra, deixe em branco. Com a data, o Equilibra compara os sintomas antes e depois.</small><input type="date" id="tr-start" value="'+esc(f.start)+'" max="'+today+'"></div>'+
     '<div class="field"><b>Quando terminou</b><small>Deixe em branco se você ainda usa.</small><input type="date" id="tr-end" value="'+esc(f.end)+'" max="'+today+'"></div>'+
-    '<button class="btn block" style="margin-top:16px" data-act="tr-add">Adicionar tratamento</button>'+
+    '<button class="btn block" style="margin-top:16px" data-act="tr-add">Adicionar medicamento</button>'+
     '<p class="small" style="margin-top:10px">Este registro serve só para você acompanhar o que a sua médica orientou. Não use para iniciar, suspender ou mudar um tratamento por conta própria.</p></section>';
 
-  h += '<section class="card"><h2>Meus tratamentos</h2>';
+  h += '<section class="card"><h2>Meus medicamentos</h2>';
   if(!l.length){
-    h += '<div class="empty"><b>Nenhum tratamento registrado</b>Quando você adicionar um, ele aparece aqui e marcado no gráfico do histórico e do relatório.</div>';
+    h += '<div class="empty"><b>Nenhum medicamento registrado</b>Quando você adicionar, ele aparece aqui, entra no relatório e fica marcado no gráfico do histórico.</div>';
   } else {
-    h += '<p class="sub">Os números são as marcas no gráfico.</p>';
-    l.forEach(function(t,ix){
-      var fx = treatEffect(t), n = diffDays(t.start, t.end||today);
-      h += '<div class="tr"><div class="tr-h"><i class="tn">'+(ix+1)+'</i><b>'+esc(t.name)+'</b><span class="tag">'+kindName(t.kind)+'</span></div>'+
-        '<small>'+(t.dose?esc(t.dose)+' · ':'')+'Início em '+fmtFull(t.start)+' · '+(t.end?'terminou em '+fmtFull(t.end)+' ('+durTxt(n)+' de uso)':'em uso há '+durTxt(n))+'</small>';
-      if(fx){
-        h += '<div class="fx"><b>Antes:</b> intensidade média '+fx.pb+'% · <b>Depois:</b> '+fx.pa+'%<br>Ondas de calor por dia: '+fx2(fx.hb)+' → '+fx2(fx.ha)+
-             '<br><span class="small">Com base em '+fx.nb+' dias registrados antes e '+fx.na+' durante o uso. Outros fatores também mudam com o tempo, então use isto como assunto para a consulta, não como conclusão.</span></div>';
-      } else {
-        h += '<div class="fx fx0">O comparativo aparece quando houver pelo menos 5 dias registrados nos 30 dias antes do início e 5 dias durante o uso.</div>';
-      }
-      h += '<div class="acts">'+(t.end?'':'<button data-act="tr-end" data-v="'+t.id+'">Marcar como terminado hoje</button>')+'<button class="del" data-act="tr-del" data-v="'+t.id+'">Excluir</button></div></div>';
-    });
+    h += '<p class="sub">'+uso.length+' em uso agora'+(ja.length?' · '+ja.length+' já terminado'+(ja.length>1?'s':''):'')+'. Os números são as marcas no gráfico.</p>';
+    if(uso.length){ h += '<h3 class="sh">Em uso agora</h3>'+uso.map(trItem).join(''); }
+    if(ja.length){ h += '<h3 class="sh">Já usei</h3>'+ja.map(trItem).join(''); }
+    h += '<div class="btns noprint" style="margin-top:14px"><button class="btn wa block" data-act="wa-meds">Enviar a lista por WhatsApp</button></div>';
   }
   h += '</section>';
   return h;
 }
 
-/* ---------- SAÚDE: tratamentos | medidas | exames ---------- */
-var EXAMS = [['mamografia','Mamografia'],['densitometria','Densitometria óssea'],['tsh','TSH (tireoide)'],['colesterol','Colesterol (perfil lipídico)']];
+/* ---------- SAÚDE: medicamentos | medidas ---------- */
 function fnum(x){ return String(x).replace('.',','); }
 function pnum(s){ var n = parseFloat(String(s==null?'':s).replace(',','.')); return isNaN(n) ? null : n; }
 function medList(){ return (S.medidas||[]).slice().sort(function(a,b){ return a.date<b.date?1 : a.date>b.date?-1 : (a.id<b.id?1:-1); }); }
+function fimc(v){ return Number(v).toFixed(1).replace('.',','); }
+function imcOf(peso, alt){ if(alt==null) alt = S.altura; if(alt==null || peso==null) return null; var m = alt/100; return round1(peso/(m*m)); }
+function imcClass(v){ return v<18.5?'abaixo do peso' : v<25?'peso adequado' : v<30?'sobrepeso' : v<35?'obesidade grau I' : v<40?'obesidade grau II' : 'obesidade grau III'; }
+function cabClass(c){ return c>=88?'risco muito aumentado' : c>=80?'risco aumentado' : 'abaixo de 80 cm'; }
 function medFmt(m){
   var p = [];
-  if(m.peso!=null) p.push(fnum(m.peso)+' kg');
-  if(m.pas!=null && m.pad!=null) p.push('pressão '+m.pas+'/'+m.pad+' mmHg');
+  if(m.peso!=null){ p.push(fnum(m.peso)+' kg'); var im = imcOf(m.peso, m.alt); if(im!==null) p.push('IMC '+fimc(im)); }
+  if(m.alt!=null) p.push(m.alt+' cm de altura');
+  if(m.cab!=null) p.push('abdômen '+fnum(m.cab)+' cm');
   return p.join(' · ');
 }
-function examStatus(id){
-  var x = S.exames[id]; if(!x || !x.proximo) return null;
-  var n = diffDays(todayStr(), x.proximo);
-  if(n<0)  return {n:n, cls:'late', txt:'atrasado há '+durTxt(-n)};
-  if(n===0) return {n:n, cls:'soon', txt:'é hoje'};
-  if(n<=30) return {n:n, cls:'soon', txt:'em '+durTxt(n)};
-  return {n:n, cls:'ok', txt:'em '+durTxt(n)};
+/* cartão separado do IMC: já calculado a partir do peso e da altura */
+function imcBadge(peso, alt){
+  if(peso===null || alt===null) return '<div class="imcbox vazio"><i>⚖️</i><span><strong>Seu IMC aparece aqui</strong><small>Preencha o peso e a altura.</small></span></div>';
+  var v = round1(peso/((alt/100)*(alt/100))), cl = imcClass(v), tone = v<18.5?'low' : v<25?'ok' : v<30?'mid' : 'high';
+  var pos = Math.max(0, Math.min(100, (v-15)/(40-15)*100));
+  return '<div class="imcbox '+tone+'"><i>⚖️</i><span><b>'+fimc(v)+'</b><strong>IMC · '+cl+'</strong><small>com '+fnum(peso)+' kg e '+alt+' cm</small></span>'+
+    '<div class="imcscale"><em style="left:'+pos+'%"></em></div>'+
+    '<div class="imclab"><span style="left:14%">18,5</span><span style="left:40%">25</span><span style="left:60%">30</span><span style="left:100%">40</span></div>'+
+    '<p class="imcnote">IMC = peso ÷ (altura × altura). É uma referência geral para adultos: não considera massa muscular nem onde a gordura fica no corpo. Quem interpreta é a sua médica.</p></div>';
 }
-function examDue(){
-  var out=[]; EXAMS.forEach(function(e){ var st=examStatus(e[0]); if(st && st.n<=30) out.push({id:e[0], n:e[1], st:st}); });
-  return out.sort(function(a,b){ return a.st.n-b.st.n; });
+function imcLive(){
+  var p = pnum(UI.mf.peso), a = pnum(UI.mf.alt);
+  var el = $('#imc-live'); if(!el) return;
+  el.innerHTML = imcBadge((p!==null && p>=20 && p<=300) ? p : null, (a!==null && a>=100 && a<=220) ? a : null);
 }
-
 function viewMedidas(){
   var h = '', f = UI.mf, today = todayStr(), l = medList();
-  h += '<section class="card"><h2>Registrar medidas</h2><p class="sub">Peso e pressão são opcionais. Preencha só o que você mediu.</p>'+
+  var p0 = pnum(f.peso), a0 = pnum(f.alt);
+  h += '<section class="card"><h2>Registrar medidas</h2><p class="sub">Informe o peso e a altura para o Equilibra calcular o seu IMC. A circunferência abdominal é opcional.</p>'+
     '<div class="field"><b>Data</b><input type="date" id="mf-date" value="'+esc(f.date)+'" max="'+today+'"></div>'+
     '<div class="field"><b>Peso (kg)</b><input type="text" id="mf-peso" inputmode="decimal" maxlength="6" placeholder="Ex.: 68,5" value="'+esc(f.peso)+'" autocomplete="off"></div>'+
-    '<div class="field"><b>Pressão arterial (mmHg)</b><small>Máxima (sistólica) e mínima (diastólica). Ex.: 120 e 80, que se diz “12 por 8”.</small>'+
-      '<div class="two"><input type="text" id="mf-pas" inputmode="numeric" maxlength="3" placeholder="Máxima" value="'+esc(f.pas)+'" autocomplete="off"><input type="text" id="mf-pad" inputmode="numeric" maxlength="3" placeholder="Mínima" value="'+esc(f.pad)+'" autocomplete="off"></div></div>'+
+    '<div class="field"><b>Altura (cm)</b><small>Fica guardada para as próximas vezes.</small><input type="text" id="mf-alt" inputmode="numeric" maxlength="3" placeholder="Ex.: 165" value="'+esc(f.alt)+'" autocomplete="off"></div>'+
+    '<div id="imc-live">'+imcBadge((p0!==null && p0>=20 && p0<=300) ? p0 : null, (a0!==null && a0>=100 && a0<=220) ? a0 : null)+'</div>'+
+    '<div class="field"><b>Circunferência abdominal (cm)</b><small>Fita métrica na pele, de pé, no ponto médio entre a última costela e o osso do quadril (em geral na altura do umbigo), ao final de uma expiração normal. Sem apertar.</small>'+
+      '<input type="text" id="mf-cab" inputmode="decimal" maxlength="6" placeholder="Ex.: 86" value="'+esc(f.cab)+'" autocomplete="off"></div>'+
     '<button class="btn block" style="margin-top:16px" data-act="md-add">Salvar medidas</button></section>';
 
   h += '<section class="card"><h2>Minhas medidas</h2>';
   if(!l.length){
     h += '<div class="empty"><b>Nenhuma medida registrada</b>Quando você salvar, os valores aparecem aqui e no relatório para a consulta.</div>';
   } else {
-    var pw = l.filter(function(m){ return m.peso!=null; }), pp = l.filter(function(m){ return m.pas!=null; });
+    var pw = l.filter(function(m){ return m.peso!=null; }), pc = l.filter(function(m){ return m.cab!=null; });
     var sm = '';
     if(pw.length){
-      var last = pw[0], first = pw[pw.length-1], dlt = round1(last.peso-first.peso);
-      sm += '<div class="fx"><b>Peso:</b> '+fnum(last.peso)+' kg em '+fmtFull(last.date)+(pw.length>1?' · variação desde '+fmtFull(first.date)+': '+(dlt>0?'+':'')+fnum(dlt)+' kg':'')+'</div>';
+      var last = pw[0], first = pw[pw.length-1], dlt = round1(last.peso-first.peso), im = imcOf(last.peso, last.alt);
+      sm += '<div class="fx"><b>Peso:</b> '+fnum(last.peso)+' kg em '+fmtFull(last.date)+(im!==null?' · <b>IMC '+fimc(im)+'</b> ('+imcClass(im)+')':'')+(pw.length>1?'<br>Variação desde '+fmtFull(first.date)+': '+(dlt>0?'+':'')+fnum(dlt)+' kg':'')+'</div>';
     }
-    if(pp.length) sm += '<div class="fx" style="margin-top:6px"><b>Pressão:</b> '+pp[0].pas+'/'+pp[0].pad+' mmHg em '+fmtFull(pp[0].date)+'</div>';
+    if(pc.length){
+      var lc = pc[0], fc = pc[pc.length-1], dc = round1(lc.cab-fc.cab);
+      sm += '<div class="fx" style="margin-top:6px"><b>Circunferência abdominal:</b> '+fnum(lc.cab)+' cm em '+fmtFull(lc.date)+(pc.length>1?' · variação desde '+fmtFull(fc.date)+': '+(dc>0?'+':'')+fnum(dc)+' cm':'')+
+        '<br><span class="small">Referência da OMS para mulheres: risco aumentado a partir de 80 cm e muito aumentado a partir de 88 cm. Quem interpreta é a sua médica.</span></div>';
+    }
     h += sm+'<div style="margin-top:8px">'+l.slice(0,10).map(function(m){
       return '<div class="mrow"><div><b>'+fmtFull(m.date)+'</b><small>'+esc(medFmt(m))+'</small></div><button class="del" data-act="md-del" data-v="'+m.id+'" aria-label="Excluir medida de '+fmtFull(m.date)+'">Excluir</button></div>';
     }).join('')+'</div>'+(l.length>10?'<p class="small" style="margin-top:8px">Mostrando as 10 mais recentes.</p>':'');
   }
-  h += '<p class="small" style="margin-top:12px">Estes valores são só para você e para a sua médica acompanharem. O Equilibra não interpreta se estão normais.</p></section>';
+  h += '<p class="small" style="margin-top:12px">Estes valores são só para você e para a sua médica acompanharem. O Equilibra mostra o cálculo do IMC e as referências gerais, mas não faz diagnóstico.</p></section>';
   return h;
 }
-
-function viewExames(){
-  var h = '<section class="card"><h2>Exames</h2><p class="sub">Anote quando fez o último e quando é o próximo. O Equilibra avisa quando a data estiver chegando. Quem define a frequência é a sua médica.</p>';
-  EXAMS.forEach(function(e){
-    var x = S.exames[e[0]] || {}, st = examStatus(e[0]);
-    h += '<div class="exrow"><div class="exh"><b>'+e[1]+'</b>'+(st?'<span class="tag '+st.cls+'">'+st.txt+'</span>':'')+'</div>'+
-      '<div class="two"><label><small>Último</small><input type="date" data-ex="'+e[0]+'" data-f="ultimo" value="'+esc(x.ultimo||'')+'" max="'+todayStr()+'"></label>'+
-      '<label><small>Próximo</small><input type="date" data-ex="'+e[0]+'" data-f="proximo" value="'+esc(x.proximo||'')+'"></label></div>'+
-      ((x.ultimo||x.proximo)?'<button class="lnk" data-act="ex-clear" data-v="'+e[0]+'">Limpar datas</button>':'')+'</div>';
-  });
-  h += '</section>';
-  return h;
-}
-
 function viewTratamentos(){
   var h = S.demo ? demoBanner() : '';
-  var subs = [['trat','Tratamentos'],['med','Medidas'],['exa','Exames']];
+  var subs = [['trat','Medicamentos'],['med','Medidas']];
   h += '<div class="seg2 noprint" role="group" aria-label="Seção">'+subs.map(function(s){ return '<button class="'+(UI.saude===s[0]?'on':'')+'" data-act="saude" data-v="'+s[0]+'">'+s[1]+'</button>'; }).join('')+'</div>';
-  h += UI.saude==='med' ? viewMedidas() : UI.saude==='exa' ? viewExames() : viewTrat();
+  h += UI.saude==='med' ? viewMedidas() : viewTrat();
   return h;
 }
-
 /* ---------- RESUMO MENSAL ---------- */
 function monthStats(y,m){
   var dim = new Date(y,m+1,0).getDate(), ds=[], i, d;
@@ -775,11 +801,11 @@ function monthCard(compact, y, m){
 function treatReport(r){
   var l = treatList().filter(function(t){ return t.start<=r.end && (!t.end || t.end>=r.start); });
   if(!l.length) return '';
-  var h = '<h3>Tratamentos no período</h3><table class="rt"><thead><tr><th>Tratamento</th><th>Início</th><th>Situação</th><th>Sintomas antes → depois</th></tr></thead><tbody>'+
+  var h = '<h3>Medicamentos e suplementos</h3><table class="rt"><thead><tr><th>Tratamento</th><th>Início</th><th>Situação</th><th>Sintomas antes → depois</th></tr></thead><tbody>'+
     l.map(function(t){
       var fx = treatEffect(t), nm = treatNum(t);
-      return '<tr><td class="n"><b>'+nm+'</b> '+esc(t.name)+'<br><small>'+kindName(t.kind)+(t.dose?' · '+esc(t.dose):'')+'</small></td>'+
-        '<td>'+fmtFull(t.start)+'</td><td>'+(t.end?'terminou em '+fmtFull(t.end):'em uso')+'</td>'+
+      return '<tr><td class="n"><b>'+nm+'</b> '+esc(t.name)+'<br><small>'+kindName(t.kind)+(t.dose?' · '+esc(t.dose):'')+(t.why?' · para '+esc(t.why):'')+'</small></td>'+
+        '<td>'+startTxt(t)+'</td><td>'+(t.end?'terminou em '+fmtFull(t.end):'em uso')+'</td>'+
         '<td>'+(fx?('intensidade '+fx.pb+'% → '+fx.pa+'% ('+fx.txt+')<br><small>ondas de calor/dia: '+fx2(fx.hb)+' → '+fx2(fx.ha)+'</small>'):'<small>dados insuficientes</small>')+'</td></tr>';
     }).join('')+'</tbody></table>'+
     '<p class="note" style="margin-top:6px">Compara os 30 dias antes do início com o período de uso. Sono, estresse e rotina também mudam com o tempo; este quadro é um apoio para conversar com a médica, não prova de efeito do tratamento.</p>';
@@ -790,19 +816,17 @@ function healthReport(r){
   var h = '';
   var ms = medList().filter(function(m){ return m.date>=r.start && m.date<=r.end; }).reverse();
   if(ms.length){
-    var pw = ms.filter(function(m){ return m.peso!=null; });
-    h += '<h3>Medidas no período</h3><table class="rt"><thead><tr><th>Data</th><th>Peso</th><th>Pressão (mmHg)</th></tr></thead><tbody>'+
-      ms.slice(-8).map(function(m){ return '<tr><td class="n">'+fmtFull(m.date)+'</td><td>'+(m.peso!=null?fnum(m.peso)+' kg':'–')+'</td><td>'+(m.pas!=null?m.pas+'/'+m.pad:'–')+'</td></tr>'; }).join('')+'</tbody></table>';
-    if(pw.length>1){ var d = round1(pw[pw.length-1].peso-pw[0].peso); h += '<p class="note" style="margin-top:6px">Peso: '+fnum(pw[0].peso)+' kg ('+fmtShort(pw[0].date)+') → '+fnum(pw[pw.length-1].peso)+' kg ('+fmtShort(pw[pw.length-1].date)+'), variação de '+(d>0?'+':'')+fnum(d)+' kg.</p>'; }
-  }
-  var ex = EXAMS.filter(function(e){ var x=S.exames[e[0]]; return x && (x.ultimo||x.proximo); });
-  if(ex.length){
-    h += '<h3>Exames</h3><table class="rt"><thead><tr><th>Exame</th><th>Último</th><th>Próximo</th></tr></thead><tbody>'+
-      ex.map(function(e){ var x=S.exames[e[0]], st=examStatus(e[0]); return '<tr><td class="n">'+e[1]+'</td><td>'+(x.ultimo?fmtFull(x.ultimo):'–')+'</td><td>'+(x.proximo?fmtFull(x.proximo)+(st&&st.n<0?' <small>(atrasado)</small>':''):'–')+'</td></tr>'; }).join('')+'</tbody></table>';
+    var pw = ms.filter(function(m){ return m.peso!=null; }), pc = ms.filter(function(m){ return m.cab!=null; });
+    h += '<h3>Medidas no período</h3><table class="rt"><thead><tr><th>Data</th><th>Peso</th><th>Altura</th><th>IMC</th><th>Abdômen</th></tr></thead><tbody>'+
+      ms.slice(-8).map(function(m){ var im = imcOf(m.peso, m.alt), al = m.alt!=null ? m.alt : S.altura; return '<tr><td class="n">'+fmtFull(m.date)+'</td><td>'+(m.peso!=null?fnum(m.peso)+' kg':'–')+'</td><td>'+(al!=null&&m.peso!=null?al+' cm':'–')+'</td><td>'+(im!==null?fimc(im)+'<br><small>'+imcClass(im)+'</small>':'–')+'</td><td>'+(m.cab!=null?fnum(m.cab)+' cm':'–')+'</td></tr>'; }).join('')+'</tbody></table>';
+    var nt = ['IMC = peso ÷ altura².'];
+    if(pw.length>1){ var d = round1(pw[pw.length-1].peso-pw[0].peso); nt.push('Peso: '+fnum(pw[0].peso)+' kg ('+fmtShort(pw[0].date)+') → '+fnum(pw[pw.length-1].peso)+' kg ('+fmtShort(pw[pw.length-1].date)+'), variação de '+(d>0?'+':'')+fnum(d)+' kg.'); }
+    if(pc.length>1){ var dc = round1(pc[pc.length-1].cab-pc[0].cab); nt.push('Abdômen: '+fnum(pc[0].cab)+' cm → '+fnum(pc[pc.length-1].cab)+' cm, variação de '+(dc>0?'+':'')+fnum(dc)+' cm.'); }
+    if(pc.length) nt.push('Referência da OMS para mulheres: circunferência abdominal a partir de 80 cm indica risco aumentado e a partir de 88 cm, risco muito aumentado.');
+    h += '<p class="note" style="margin-top:6px">'+nt.join(' ')+'</p>';
   }
   return h;
 }
-
 function compute(period){
   var today = todayStr(), start = addDays(today, -(period-1)), days=[], i, e;
   for(i=0;i<period;i++){ var d=addDays(start,i); if(S.entries[d]) days.push(d); }
@@ -927,30 +951,59 @@ function viewRelatorio(){
   var r = compute(UI.period), h = S.demo ? demoBanner() : '';
   h += '<div class="seg2 noprint" role="group" aria-label="Período">'+[30,60,90].map(function(p){ return '<button class="'+(UI.period===p?'on':'')+'" data-act="period" data-v="'+p+'">'+p+' dias</button>'; }).join('')+'</div>';
   h += reportHtml(r);
+  h += '<section class="card noprint" style="margin-top:14px"><h2>Enviar para a sua médica</h2><p class="sub">Envia o resumo em texto (sintomas, medicamentos e medidas) pelo WhatsApp. Você escolhe a conversa antes de enviar.</p>'+
+       '<div class="field"><b>WhatsApp da médica</b><small>Opcional. Com DDD. Se deixar em branco, o WhatsApp pede para você escolher o contato.</small><input type="text" id="wa-num" inputmode="tel" maxlength="20" placeholder="Ex.: (71) 99999-9999" value="'+esc(S.zap||'')+'" autocomplete="off"></div>'+
+       '<button class="btn wa block" style="margin-top:12px" data-act="wa">Enviar resumo por WhatsApp</button>'+
+       '<p class="small" style="margin-top:10px">O WhatsApp é um serviço de terceiros: o texto sai do Equilibra e vai para a conversa que você escolher. Envie só para quem você quer que veja esses dados.</p></section>';
   h += '<div class="btns noprint"><button class="btn block" data-act="print">🖨️ Salvar em PDF / imprimir</button><button class="btn alt block" data-act="copy">Copiar resumo em texto</button></div>'+
        '<p class="small noprint" style="margin-top:10px;text-align:center">Dica: na tela de impressão, escolha “Salvar como PDF” e leve o arquivo (ou a folha impressa) para a consulta.</p>';
   return h;
 }
-function summaryText(r){
-  if(!r.n) return 'Sem registros no período.';
-  var t = 'Equilibra, relatório de '+fmtFull(r.start)+' a '+fmtFull(r.end)+'\n'+
-    (S.name?('Nome: '+S.name+'\n'):'')+
-    r.n+' de '+r.period+' dias registrados · intensidade média '+r.avg+'%\n'+
-    'Ondas de calor: média '+String(r.hfAvg).replace('.',',')+'/dia (máx. '+r.hfMax+')\n'+
-    (r.slAvg!==undefined?('Sono: média '+String(r.slAvg).replace('.',',')+'h por noite\n'):'')+
-    (r.trend?('Tendência: sintomas '+r.trend.txt+' ('+r.trend.a+'% → '+r.trend.b+'%)\n'):'')+
-    'Sintomas mais presentes: '+r.sym.slice(0,5).map(function(s){ return s.n+' ('+String(s.avg).replace('.',',')+'/3)'; }).join('; ')+'\n'+
-    (r.bleed.length?('Sangramentos: '+r.bleed.length+' dia(s)\n'):'');
-  var tl = treatList().filter(function(x){ return x.start<=r.end && (!x.end || x.end>=r.start); });
-  if(tl.length) t += 'Tratamentos: '+tl.map(function(x){ var fx=treatEffect(x); return x.name+(x.dose?' ('+x.dose+')':'')+', início '+fmtFull(x.start)+(x.end?', fim '+fmtFull(x.end):', em uso')+(fx?'; sintomas '+fx.pb+'% → '+fx.pa+'%':''); }).join(' | ')+'\n';
-  var ml = medList(), lw = ml.filter(function(m){ return m.peso!=null; })[0], lp = ml.filter(function(m){ return m.pas!=null; })[0];
-  if(lw) t += 'Peso: '+fnum(lw.peso)+' kg em '+fmtFull(lw.date)+'\n';
-  if(lp) t += 'Pressão: '+lp.pas+'/'+lp.pad+' mmHg em '+fmtFull(lp.date)+'\n';
-  var ex = EXAMS.filter(function(e){ var x=S.exames[e[0]]; return x && (x.ultimo||x.proximo); });
-  if(ex.length) t += 'Exames: '+ex.map(function(e){ var x=S.exames[e[0]]; return e[1]+' (último '+(x.ultimo?fmtFull(x.ultimo):'–')+', próximo '+(x.proximo?fmtFull(x.proximo):'–')+')'; }).join('; ')+'\n';
+function medsText(){
+  var l = treatList(); if(!l.length) return '';
+  function ln(x){ return '• '+x.name+(x.dose?' ('+x.dose+')':'')+(x.why?', para '+x.why:'')+(x.sd?'':', desde '+fmtFull(x.start))+(x.end?' até '+fmtFull(x.end):''); }
+  var uso = l.filter(function(x){ return !x.end; }), ja = l.filter(function(x){ return x.end; });
+  var t = '';
+  if(uso.length) t += 'Medicamentos e suplementos em uso:\n'+uso.map(ln).join('\n')+'\n\n';
+  if(ja.length) t += 'Já usei:\n'+ja.map(ln).join('\n')+'\n\n';
   return t;
 }
-
+function medidasText(){
+  var ml = medList(), lw = ml.filter(function(m){ return m.peso!=null; })[0], lc = ml.filter(function(m){ return m.cab!=null; })[0];
+  var t = '';
+  if(S.altura!==null || lw || lc) t += 'Medidas:\n';
+  if(S.altura!==null) t += '• Altura: '+S.altura+' cm\n';
+  if(lw){ var im = imcOf(lw.peso, lw.alt); t += '• Peso: '+fnum(lw.peso)+' kg em '+fmtFull(lw.date)+(im!==null?' · IMC '+fimc(im)+' ('+imcClass(im)+')':'')+'\n'; }
+  if(lc) t += '• Circunferência abdominal: '+fnum(lc.cab)+' cm em '+fmtFull(lc.date)+' ('+cabClass(lc.cab)+', referência OMS para mulheres)\n';
+  return t;
+}function summaryText(r){
+  var t = 'Equilibra, relatório de '+fmtFull(r.start)+' a '+fmtFull(r.end)+'\n'+(S.name?('Nome: '+S.name+'\n'):'');
+  if(!r.n) t += 'Sem registros de sintomas no período.\n';
+  else {
+    t += r.n+' de '+r.period+' dias registrados · intensidade média '+r.avg+'%\n'+
+      'Ondas de calor: média '+String(r.hfAvg).replace('.',',')+'/dia (máx. '+r.hfMax+')\n'+
+      (r.slAvg!==undefined?('Sono: média '+String(r.slAvg).replace('.',',')+'h por noite\n'):'')+
+      (r.trend?('Tendência: sintomas '+r.trend.txt+' ('+r.trend.a+'% → '+r.trend.b+'%)\n'):'')+
+      'Sintomas mais presentes: '+r.sym.slice(0,5).map(function(s){ return s.n+' ('+String(s.avg).replace('.',',')+'/3)'; }).join('; ')+'\n'+
+      (r.bleed.length?('Sangramentos: '+r.bleed.length+' dia(s)\n'):'');
+  }
+  t += '\n'+medsText()+medidasText();
+  return t;
+}
+function waText(kind){
+  var head = 'Olá! Segue o meu registro do Equilibra'+(S.name?' ('+S.name+')':'')+', gerado em '+fmtFull(todayStr())+'.\n\n';
+  var foot = '\n(Registro feito por mim no aplicativo, para conversarmos na consulta.)';
+  if(kind==='meds') return head+(medsText()||'Nenhum medicamento registrado.\n')+foot;
+  return head+summaryText(compute(UI.period))+foot;
+}
+function waOpen(text){
+  var num = String(S.zap||'').replace(/\D/g,'');
+  if(num.length===10 || num.length===11) num = '55'+num;
+  if(num.length<12 || num.length>13) num = '';
+  var url = 'https://wa.me/'+num+'?text='+encodeURIComponent(String(text).slice(0,3500));
+  var w = window.open(url, '_blank', 'noopener');
+  if(!w) location.href = url;
+}
 /* ================================================================
    AJUSTES
    ================================================================ */
@@ -1012,7 +1065,11 @@ function loadDemo(){
     var fl = (i%29<4 && i<44) ? (i%29===0?1:2) : 0;
     e2[d] = {s:s, hf:hf, sl:sl, mood:Math.max(1,Math.min(5,Math.round(4.4-base*1.4+(rand()-0.5)))), fl:fl, tg:tg, note:notes[i]||'', t:Date.now()};
   }
-  S.entries = e2; S.demo = true; save();
+  S.entries = e2; S.demo = true;
+  S.altura = 165;
+  S.medidas = [{id:'d1',date:addDays(today,-40),peso:72.4,alt:165,cab:91},{id:'d2',date:addDays(today,-20),peso:71.2,alt:165,cab:89},{id:'d3',date:addDays(today,-3),peso:70.5,alt:165,cab:87}];
+  S.treat = [{id:'t1',name:'Losartana',kind:'medicamento',dose:'50 mg, 1 comprimido de manhã',why:'pressão alta',start:'2000-01-01',sd:1,end:''},{id:'t2',name:'Vitamina D',kind:'suplemento',dose:'2.000 UI por dia',why:'',start:addDays(today,-30),sd:0,end:''}];
+  save();
 }
 
 /* ================================================================
@@ -1142,23 +1199,24 @@ document.addEventListener('click', function(ev){
   if(act==='tab'){ var sub = el.getAttribute('data-sub'); if(sub) UI.saude = sub; go(v); return; }
   if(act==='saude'){ UI.saude = v; render(); return; }
   if(act==='md-add'){
-    var mf = UI.mf, peso = pnum(mf.peso), pas = pnum(mf.pas), pad2 = pnum(mf.pad);
+    var mf = UI.mf, peso = pnum(mf.peso), alt = pnum(mf.alt), cab = pnum(mf.cab);
     if(!mf.date){ toast('Informe a data'); return; }
     if(mf.date>todayStr()){ toast('A data não pode ser no futuro'); return; }
-    if(peso===null && pas===null && pad2===null){ toast('Preencha o peso ou a pressão'); return; }
+    if(peso===null && cab===null){ toast('Preencha o peso ou a circunferência abdominal'); return; }
     if(peso!==null && (peso<20 || peso>300)){ toast('Confira o peso (entre 20 e 300 kg)'); return; }
-    if((pas===null)!==(pad2===null)){ toast('Preencha a máxima e a mínima da pressão'); return; }
-    if(pas!==null && (pas<60 || pas>260 || pad2<30 || pad2>160 || pas<=pad2)){ toast('Confira a pressão: a máxima deve ser maior que a mínima'); return; }
-    S.medidas.push({id:Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36), date:mf.date, peso:peso===null?null:round1(peso), pas:pas===null?null:Math.round(pas), pad:pad2===null?null:Math.round(pad2)});
-    UI.mf = {date:todayStr(), peso:'', pas:'', pad:''};
+    if(alt!==null && (alt<100 || alt>220)){ toast('Confira a altura (entre 100 e 220 cm)'); return; }
+    if(peso!==null && alt===null){ toast('Informe a altura para calcular o IMC'); var ia=$('#mf-alt'); if(ia) ia.focus(); return; }
+    if(cab!==null && (cab<40 || cab>200)){ toast('Confira a circunferência abdominal (entre 40 e 200 cm)'); return; }
+    if(alt!==null) S.altura = Math.round(alt);
+    S.medidas.push({id:Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36), date:mf.date, peso:peso===null?null:round1(peso), alt:alt===null?null:Math.round(alt), cab:cab===null?null:round1(cab)});
+    UI.mf = {date:todayStr(), peso:'', alt:(S.altura!==null?String(S.altura):''), cab:''};
     save(); render(); window.scrollTo(0,0); toast('Medidas salvas'); return;
-  }
-  if(act==='md-del'){
+  }  if(act==='md-del'){
     if(confirm('Excluir esta medida?')){ S.medidas = S.medidas.filter(function(m){ return m.id!==v; }); save(); keepScroll(render); toast('Medida excluída'); }
     return;
   }
-  if(act==='ex-clear'){ delete S.exames[v]; save(); keepScroll(render); return; }
-  if(act==='day'){ var nd = addDays(d, +v); if(nd<=todayStr()){ UI.date=nd; render(); window.scrollTo(0,0); } return; }
+  if(act==='wa'){ waOpen(waText('rel')); return; }
+  if(act==='wa-meds'){ waOpen(waText('meds')); return; }  if(act==='day'){ var nd = addDays(d, +v); if(nd<=todayStr()){ UI.date=nd; render(); window.scrollTo(0,0); } return; }
   if(act==='today'){ UI.date=todayStr(); render(); window.scrollTo(0,0); return; }
   if(act==='open'){ UI.date=v; go('hoje'); return; }
   if(act==='extras'){ UI.extras=!UI.extras; keepScroll(render); return; }
@@ -1177,20 +1235,19 @@ document.addEventListener('click', function(ev){
   if(act==='tr-kind'){ UI.tf.kind = v; keepScroll(render); return; }
   if(act==='tr-add'){
     var f = UI.tf, nm = (f.name||'').trim();
-    if(!nm){ toast('Escreva o nome do tratamento'); var i1=$('#tr-name'); if(i1) i1.focus(); return; }
-    if(!f.start){ toast('Informe quando começou'); return; }
-    if(f.start>todayStr()){ toast('A data de início não pode ser no futuro'); return; }
-    if(f.end && f.end<f.start){ toast('O término não pode ser antes do início'); return; }
-    S.treat.push({id:Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36), name:nm.slice(0,60), kind:f.kind, dose:(f.dose||'').trim().slice(0,60), start:f.start, end:f.end||''});
-    UI.tf = {name:'', kind:f.kind, dose:'', start:todayStr(), end:''};
-    save(); render(); window.scrollTo(0,0); toast('Tratamento registrado'); return;
-  }
-  if(act==='tr-end'){
+    if(!nm){ toast('Escreva o nome do medicamento'); var i1=$('#tr-name'); if(i1) i1.focus(); return; }
+    if(f.start && f.start>todayStr()){ toast('A data de início não pode ser no futuro'); return; }
+    if(f.start && f.end && f.end<f.start){ toast('O término não pode ser antes do início'); return; }
+    var sd = !f.start, st = f.start || '2000-01-01';
+    S.treat.push({id:Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36), name:nm.slice(0,60), kind:f.kind, dose:(f.dose||'').trim().slice(0,60), why:(f.why||'').trim().slice(0,80), start:st, sd:sd?1:0, end:f.end||''});
+    UI.tf = {name:'', kind:f.kind, dose:'', why:'', start:'', end:''};
+    save(); render(); window.scrollTo(0,0); toast('Medicamento registrado'); return;
+  }  if(act==='tr-end'){
     S.treat.forEach(function(t){ if(t.id===v){ t.end = todayStr(); if(t.end<t.start) t.end=t.start; } });
     save(); keepScroll(render); toast('Marcado como terminado'); return;
   }
   if(act==='tr-del'){
-    if(confirm('Excluir este tratamento? Os registros de sintomas continuam guardados.')){ S.treat = S.treat.filter(function(t){ return t.id!==v; }); save(); keepScroll(render); toast('Tratamento excluído'); }
+    if(confirm('Excluir este medicamento? Os registros de sintomas continuam guardados.')){ S.treat = S.treat.filter(function(t){ return t.id!==v; }); save(); keepScroll(render); toast('Tratamento excluído'); }
     return;
   }
   if(act==='print'){ window.print(); return; }
@@ -1220,15 +1277,6 @@ document.addEventListener('change', function(ev){
     if(!el.checked && i>=0){ if(tr.length<=1){ el.checked=true; toast('Mantenha pelo menos um sintoma'); return; } tr.splice(i,1); }
     S.tracked = tr; save(); return;
   }
-  if(el.getAttribute && el.getAttribute('data-ex')){
-    var eid = el.getAttribute('data-ex'), fld = el.getAttribute('data-f');
-    var xx = S.exames[eid] || (S.exames[eid] = {ultimo:'', proximo:''});
-    if(fld==='ultimo' && el.value>todayStr()){ toast('O último exame não pode ser no futuro'); render(); return; }
-    xx[fld] = el.value;
-    if(xx.ultimo && xx.proximo && xx.proximo<xx.ultimo){ toast('O próximo exame deve ser depois do último'); xx[fld]=''; }
-    if(!xx.ultimo && !xx.proximo) delete S.exames[eid];
-    save(); keepScroll(render); return;
-  }
   if(el.id==='imp' && el.files && el.files[0]){
     var rd = new FileReader();
     rd.onload = function(){
@@ -1250,9 +1298,11 @@ document.addEventListener('input', function(ev){
   if(el.id==='tr-start') UI.tf.start = el.value;
   if(el.id==='tr-end') UI.tf.end = el.value;
   if(el.id==='mf-date') UI.mf.date = el.value;
-  if(el.id==='mf-peso') UI.mf.peso = el.value;
-  if(el.id==='mf-pas') UI.mf.pas = el.value;
-  if(el.id==='mf-pad') UI.mf.pad = el.value;
+  if(el.id==='mf-peso'){ UI.mf.peso = el.value; imcLive(); }
+  if(el.id==='mf-cab') UI.mf.cab = el.value;
+  if(el.id==='mf-alt'){ UI.mf.alt = el.value; imcLive(); }
+  if(el.id==='tr-why') UI.tf.why = el.value;
+  if(el.id==='wa-num'){ S.zap = el.value.slice(0,20); save(); }
 });
 function fallbackCopy(txt){
   var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
