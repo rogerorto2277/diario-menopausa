@@ -1,6 +1,6 @@
 /* Service worker do Diário de Sintomas: funciona sem internet depois da primeira visita.
    As anotações da paciente ficam no aparelho (localStorage) e não passam por aqui. */
-const VERSAO = 'diario-menopausa-v7';
+const VERSAO = 'diario-menopausa-v8';
 const ARQUIVOS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',

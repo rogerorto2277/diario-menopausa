@@ -107,6 +107,22 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 8px;}
 
 /* contadores */
 .stepper{display:flex;align-items:center;gap:12px;}
+.protot{display:flex;align-items:baseline;gap:10px;margin:2px 0 10px}
+.protot b{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--navy)}
+.protot span{font-size:13px;color:var(--ink-soft)}
+.alim-g{margin:14px 0 6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.alim{display:flex;align-items:center;gap:10px;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:6px;text-align:left;min-height:48px;font-family:inherit;color:var(--ink)}
+.alim span{flex:1;display:flex;flex-direction:column;gap:1px}
+.alim b{font-size:14px;font-weight:600}
+.alim small{font-size:12px;color:var(--ink-soft)}
+.alim em{font-style:normal;font-weight:700;font-size:14px;color:var(--teal-deep)}
+.alim i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-weight:700}
+.alim:active{background:var(--teal-wash)}
+.alim-dia{background:var(--teal-wash);border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.alim-reg{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13.5px}
+.alim-reg span{flex:1}
+.alim-reg small{color:var(--ink-soft)}
+.alim-reg button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--rose);font-size:18px}
 .stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:22px;font-weight:600;color:var(--navy);}
 .stepper output{min-width:52px;text-align:center;font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy);}
 .field{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);}
@@ -334,13 +350,14 @@ var QUESTIONS = [
    ARMAZENAMENTO (localStorage com fallback em memória)
    ================================================================ */
 var mem = null, warned = false;
-function blank(){ return {v:1, name:'', tracked:null, entries:{}, treat:[], medidas:[], altura:null, zap:'', demo:false}; }
+function blank(){ return {v:1, name:'', tracked:null, entries:{}, treat:[], medidas:[], altura:null, zap:'', prot:{}, demo:false}; }
 function shape(o){
   if(!Array.isArray(o.treat)) o.treat=[];
   if(!Array.isArray(o.medidas)) o.medidas=[];
   delete o.exames;
   if(o.altura!=null){ var al=+o.altura; o.altura = (al>=100 && al<=220) ? al : null; } else o.altura=null;
   if(typeof o.zap!=='string') o.zap='';
+  if(!o.prot || typeof o.prot!=='object' || Array.isArray(o.prot)) o.prot={};
   return o;
 }
 function load(){
@@ -428,6 +445,96 @@ function go(v){ UI.view=v; render(); window.scrollTo(0,0); try{ history.replaceS
 /* ================================================================
    VIEW: HOJE
    ================================================================ */
+/* ================================================================
+   PROTEÍNA DO DIA (alimentos com a proteína de cada porção)
+   ================================================================ */
+var ALIM = [
+  {g:'Carnes', l:[
+    {id:'frango', n:'Frango grelhado (peito)', por:'100 g', p:31},
+    {id:'coxa', n:'Frango grelhado (coxa, sem pele)', por:'100 g', p:26},
+    {id:'bovina', n:'Carne bovina grelhada', por:'100 g', p:30},
+    {id:'moida', n:'Carne moída cozida', por:'100 g', p:26},
+    {id:'porco', n:'Lombo de porco assado', por:'100 g', p:27},
+    {id:'peru', n:'Peito de peru (fatiado)', por:'2 fatias, 40 g', p:7}]},
+  {g:'Peixes e frutos do mar', l:[
+    {id:'peixe', n:'Peixe grelhado (tilápia)', por:'100 g', p:26},
+    {id:'salmao', n:'Salmão grelhado', por:'100 g', p:25},
+    {id:'atum', n:'Atum em lata, ao natural', por:'100 g', p:26},
+    {id:'sardinha', n:'Sardinha em lata', por:'100 g', p:24},
+    {id:'camarao', n:'Camarão cozido', por:'100 g', p:24}]},
+  {g:'Ovos', l:[
+    {id:'ovo', n:'Ovo cozido', por:'1 unidade', p:6},
+    {id:'clara', n:'Clara de ovo', por:'1 unidade', p:4}]},
+  {g:'Leite e derivados', l:[
+    {id:'grego', n:'Iogurte grego natural', por:'1 pote, 170 g', p:15},
+    {id:'iogurte', n:'Iogurte natural', por:'1 pote, 170 g', p:6},
+    {id:'leite', n:'Leite', por:'1 copo, 200 mL', p:6},
+    {id:'queijo', n:'Queijo minas frescal', por:'1 fatia, 30 g', p:5},
+    {id:'cottage', n:'Queijo cottage', por:'100 g', p:11},
+    {id:'mussarela', n:'Queijo mussarela', por:'1 fatia, 30 g', p:6},
+    {id:'ricota', n:'Ricota', por:'1 fatia, 40 g', p:5}]},
+  {g:'Feijões, grãos e soja', l:[
+    {id:'feijao', n:'Feijão cozido', por:'1 concha, 100 g', p:5},
+    {id:'lentilha', n:'Lentilha cozida', por:'100 g', p:6},
+    {id:'grao', n:'Grão-de-bico cozido', por:'100 g', p:8},
+    {id:'tofu', n:'Tofu firme', por:'100 g', p:10},
+    {id:'edamame', n:'Edamame (soja verde) cozido', por:'100 g', p:11},
+    {id:'leitesoja', n:'Leite de soja', por:'1 copo, 200 mL', p:6},
+    {id:'quinoa', n:'Quinoa cozida', por:'100 g', p:4},
+    {id:'aveia', n:'Aveia em flocos', por:'3 colheres de sopa, 30 g', p:4}]},
+  {g:'Castanhas e sementes', l:[
+    {id:'amendoim', n:'Amendoim', por:'1 punhado, 30 g', p:8},
+    {id:'caju', n:'Castanha-de-caju', por:'1 punhado, 30 g', p:5},
+    {id:'pasta', n:'Pasta de amendoim', por:'1 colher de sopa, 15 g', p:4},
+    {id:'chia', n:'Chia', por:'1 colher de sopa, 12 g', p:2}]},
+  {g:'Suplementos', l:[
+    {id:'whey', n:'Whey protein', por:'1 scoop, 30 g', p:24},
+    {id:'vegetal', n:'Proteína vegetal em pó', por:'1 scoop, 30 g', p:21}]}
+];
+var ALIM_MAP = {}; ALIM.forEach(function(g){ g.l.forEach(function(a){ ALIM_MAP[a.id] = a; }); });
+function protAdd(d, id){
+  var a = ALIM_MAP[id]; if(!a) return;
+  var r = S.prot[d] || (S.prot[d] = {p:0, it:[]});
+  r.p = Math.min(600, r.p + a.p); r.it.push(id); save();
+}
+function protDel(d, id){
+  var r = S.prot[d], a = ALIM_MAP[id]; if(!r || !a) return;
+  var i = r.it.lastIndexOf(id); if(i<0) return;
+  r.it.splice(i,1); r.p = Math.max(0, r.p - a.p);
+  if(!r.it.length) delete S.prot[d];
+  save();
+}
+function protStats(a, b){
+  var n=0, sum=0;
+  Object.keys(S.prot).forEach(function(d){ if(d>=a && d<=b && S.prot[d].p>0){ n++; sum += S.prot[d].p; } });
+  return {n:n, avg: n ? Math.round(sum/n) : 0};
+}
+function protText(a, b){ var s = protStats(a,b); return s.n ? 'Proteína registrada: média de '+s.avg+' g por dia, em '+s.n+' dia(s) do período\n' : ''; }
+function protHtml(r){
+  var s = protStats(r.start, r.end); if(!s.n) return '';
+  return '<h3>Proteína</h3><p class="note" style="margin-top:6px">Média de <b>'+s.avg+' g</b> por dia, nos '+s.n+' dias do período em que a proteína foi registrada. A soma vem das porções de alimentos marcadas no aplicativo, com valores médios de tabelas de composição.</p>';
+}
+function protCard(d){
+  var r = S.prot[d] || {p:0, it:[]}, cont = {}, ordem = [];
+  r.it.forEach(function(id){ if(!ALIM_MAP[id]) return; if(!cont[id]){ cont[id]=0; ordem.push(id); } cont[id]++; });
+  var h = '<section class="card"><h2>Proteína do dia</h2><p class="sub">Toque nos alimentos que você comeu para somar a proteína. É um registro para você e para a sua consulta.</p>'+
+    '<div class="protot"><b>'+r.p+' g</b><span>'+(ordem.length ? 'no total deste dia' : 'nada registrado ainda')+'</span></div>';
+  if(ordem.length) h += '<div class="alim-dia">'+ordem.map(function(id){
+    var a = ALIM_MAP[id], n = cont[id];
+    return '<div class="alim-reg"><span>'+(n>1?n+' × ':'')+esc(a.n)+' <small>('+esc(a.por)+')</small></span><b>'+(a.p*n)+' g</b><button data-act="pf-del" data-v="'+id+'" aria-label="Tirar um '+esc(a.n)+'">−</button></div>';
+  }).join('')+'</div>';
+  if(!UI.protOpen){ h += '<button class="more" data-act="pf-tg">+ Escolher alimentos</button>'; }
+  else {
+    h += ALIM.map(function(g){
+      return '<p class="alim-g">'+esc(g.g)+'</p>'+g.l.map(function(a){
+        return '<button class="alim" data-act="pf-add" data-v="'+a.id+'"><span><b>'+esc(a.n)+'</b><small>'+esc(a.por)+'</small></span><em>'+a.p+' g</em><i>+</i></button>';
+      }).join('');
+    }).join('')+'<p class="small" style="margin-top:10px">Valores médios de tabelas de composição de alimentos. O rótulo da sua marca pode variar. A meta de proteína é definida pela sua médica ou nutricionista.</p>'+
+      '<button class="more" data-act="pf-tg">– Fechar a lista</button>';
+  }
+  return h+'</section>';
+}
+
 function viewHoje(){
   var d = UI.date, e = S.entries[d], today = todayStr();
   var tr = trackedIds();
@@ -478,6 +585,8 @@ function viewHoje(){
     '<div class="field"><b>Menstruação</b><small>Só se ainda menstrua ou teve algum sangramento.</small><div class="chips">'+
       FLOW.map(function(f,i){ return '<button class="chip'+(e&&e.fl===i?' on':'')+'" data-act="flow" data-v="'+i+'">'+f+'</button>'; }).join('')+'</div></div>'+
     '</section>';
+
+  h += protCard(d);
 
   /* gatilhos */
   h += '<section class="card"><h2>O que aconteceu hoje?</h2><p class="sub">Marque o que fez parte do seu dia. Com o tempo, os padrões aparecem.</p><div class="chips">'+
@@ -812,7 +921,8 @@ function treatReport(r){
   return h;
 }
 
-function healthReport(r){
+function healthReport(r){ return healthReport0(r)+protHtml(r); }
+function healthReport0(r){
   var h = '';
   var ms = medList().filter(function(m){ return m.date>=r.start && m.date<=r.end; }).reverse();
   if(ms.length){
@@ -936,6 +1046,9 @@ function reportHtml(r){
   if(r.notes.length){
     h += '<h3>Anotações recentes</h3><ul>'+r.notes.map(function(d){ return '<li><b>'+fmtShort(d)+'</b> — '+esc(S.entries[d].note.trim())+'</li>'; }).join('')+'</ul>';
   }
+
+  var ps = protStats(r.start, r.end);
+  if(ps.n){ d.h('Proteína'); d.text('Média de '+ps.avg+' g por dia, nos '+ps.n+' dias do período em que a proteína foi registrada. A soma vem das porções de alimentos marcadas no aplicativo, com valores médios de tabelas de composição.', {size:9}); }
 
   var qs = QUESTIONS.slice();
   if(treatList().some(function(t){ return t.start<=r.end && (!t.end || t.end>=r.start); })) qs.unshift('Os tratamentos que uso estão ajudando? Devo manter, ajustar ou mudar alguma coisa?');
@@ -1241,7 +1354,7 @@ function medidasText(){
       'Sintomas mais presentes: '+r.sym.slice(0,5).map(function(s){ return s.n+' ('+String(s.avg).replace('.',',')+'/3)'; }).join('; ')+'\n'+
       (r.bleed.length?('Sangramentos: '+r.bleed.length+' dia(s)\n'):'');
   }
-  t += '\n'+medsText()+medidasText();
+  t += '\n'+medsText()+medidasText()+protText(r.start, r.end);
   return t;
 }
 function waText(kind){
@@ -1471,6 +1584,9 @@ document.addEventListener('click', function(ev){
   }
   if(act==='wa'){ waOpen(waText('rel')); return; }
   if(act==='wa-meds'){ waOpen(waText('meds')); return; }  if(act==='day'){ var nd = addDays(d, +v); if(nd<=todayStr()){ UI.date=nd; render(); window.scrollTo(0,0); } return; }
+  if(act==='pf-tg'){ keepScroll(function(){ UI.protOpen=!UI.protOpen; render(); }); return; }
+  if(act==='pf-add'){ protAdd(d, v); keepScroll(render); return; }
+  if(act==='pf-del'){ protDel(d, v); keepScroll(render); return; }
   if(act==='today'){ UI.date=todayStr(); render(); window.scrollTo(0,0); return; }
   if(act==='open'){ UI.date=v; go('hoje'); return; }
   if(act==='extras'){ UI.extras=!UI.extras; keepScroll(render); return; }
